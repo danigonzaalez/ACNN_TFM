@@ -32,10 +32,11 @@ def main(config):
     models = config.get("models", ["mobilenetv4"])
 
     print(f"EXP_NUMBER: {EXP_NUMBER}")
-    print(f"Train Directory: {config.get('train_dir')}")
-    print(f"Train GT Directory: {config.get('train_gt_dir')}")
-    print(f"Test Directory: {config.get('test_dir')}")
-    print(f"Test GT Directory: {config.get('test_gt_dir')}")
+    print(f"Patches Directory: {config.get('PATCHES_DIR')}")
+    print(f"Raw Train Directory (preextract): {config.get('train_dir')}")
+    print(f"Raw Train GT Directory (preextract): {config.get('train_gt_dir')}")
+    print(f"Raw Test Directory (preextract): {config.get('test_dir')}")
+    print(f"Raw Test GT Directory (preextract): {config.get('test_gt_dir')}")
 
     for model in models:
         print(f"[{models.index(model) + 1}/{len(models)}] Testing model {model}")
@@ -95,9 +96,8 @@ def main(config):
             # Add the Segmentation results to the global results
             results[model]["Seg_results"] = mean_seg_stats
 
-    # Save the results in a file
-    # Create results folder if it does not exist
-    results_folder = os.path.join("results")
+    # Save the results in a file inside OUTPUTDIR (fallback to "results" if not set)
+    results_folder = config.get("OUTPUTDIR", "results")
     os.makedirs(results_folder, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     results_file = os.path.join(results_folder, f"results_{timestamp}.json")

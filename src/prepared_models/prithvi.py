@@ -82,9 +82,16 @@ class PrithviUperNet(nn.Module):
             raise ValueError(f"Unexpected feature tensor shape from backbone: {feat.shape}")
 
         b, seq_len, c = feat.shape
-        patch_size = getattr(self.backbone, "patch_size", 16)
-        if isinstance(patch_size, (tuple, list)):
-            ph, pw = patch_size[0], patch_size[1]
+        
+        patch_size = getattr(self.backbone, "patch_size", None)
+        if patch_size is None:
+            ph = pw = 16
+        elif isinstance(patch_size, (tuple, list)):
+            if len(patch_size) < 2:
+                raise ValueError(f"Invalid spatial patch_size: {patch_size}")
+            ph, pw = int(patch_size[-2]), int(patch_size[-1])
+            if ph != pw:
+                raise ValueError(f"Expected square spatial patch size, got ph={ph}, pw={pw}")
         else:
             ph = pw = int(patch_size)
 
@@ -149,11 +156,14 @@ def main(EXP_NUMBER, config):
     default_epochs = config.get("EPOCHS", 50)
     EPOCHS = config.get("PRITHVI_EPOCHS", default_epochs)
 
-    default_batch_size = config.get("BATCH_SIZE", 4)
+    default_batch_size = config.get("BATCH_SIZE", 16)
     BATCH_SIZE = config.get("PRITHVI_BATCH_SIZE", default_batch_size)
 
-    PATCH_SIZE = config.get("PATCH_SIZE", 1024)
-    PATIENCE = config.get("PATIENCE", 5)
+    default_transform_flag = config.get("TRANSFORM_FLAG", False)
+    TRANSFORM_FLAG = config.get("PRITHVI_TRANSFORM_FLAG", default_transform_flag)
+
+    PATCH_SIZE = config.get("PATCH_SIZE", 224)
+    PATIENCE = config.get("PATIENCE", 20)
     ADA = config.get("ADA", 3)
     LR = config.get("PRITHVI_LR", 1e-4)
     WEIGHT_DECAY = config.get("PRITHVI_WEIGHT_DECAY", 0.1)
@@ -171,6 +181,7 @@ def main(EXP_NUMBER, config):
     print(f"* Batch Size: {BATCH_SIZE}")
     print(f"* Patch Size: {PATCH_SIZE}")
     print(f"* Learning Rate: {LR} | Weight Decay: {WEIGHT_DECAY}")
+    print(f"* Transform Flag (train): {TRANSFORM_FLAG}")
     print(f"* Early Stopping Patience: {PATIENCE}")
     print(f"* ADA (LR Scheduler): {ADA}")
     print(f"* Bands: {BANDS} | Neck Indices: {NECK_INDICES}")
@@ -204,7 +215,7 @@ def main(EXP_NUMBER, config):
     val_patches_dir = os.path.join(PATCHES_DIR, "val")
     test_patches_dir = os.path.join(PATCHES_DIR, "test")
 
-    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=False)
+    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=TRANSFORM_FLAG)
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
 
     if os.path.isdir(val_patches_dir) and len(os.listdir(val_patches_dir)) > 0:

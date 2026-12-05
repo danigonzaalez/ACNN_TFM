@@ -1,0 +1,16 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12346779. Previous errors about TMPDIR can be discarded
+Initiating training with config: config_mnv4_lr3e-3.json (job: mobilenetv4_lr3e-3_wd1e-4, id: 12346779)...
+EXP_NUMBER: 1
+Patches Directory: $STORE/patches_224
+Raw Train Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw
+Raw Train GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks
+Raw Test Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw
+Raw Test GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks
+[1/1] Testing model mobilenetv4
+Experiment 1/1 for model mobilenetv4
+* Means and deviations (1 exp):
+
+Summary of the Segmentation results:
+Model                OA (%)          AA (%)          mIoU (%)        fwIoU (%)      
+mobilenetv4          33.26           9.14            5.26            16.97          
+Training finished.

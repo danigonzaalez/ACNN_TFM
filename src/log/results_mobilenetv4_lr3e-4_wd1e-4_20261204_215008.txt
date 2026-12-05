@@ -1,0 +1,66 @@
+* MobileNetV4 exp: 1
+* Patches Directory: /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224
+* Samples proportions: [0.9, 0.1]
+* Epochs: 100
+* Batch Size: 16
+* Patch Size: 224
+* Learning Rate: 0.0003 | Weight Decay: 0.0001
+* Early Stopping Patience: 20
+* ADA (LR Scheduler): 3
+* Output Directory: ./results/mobilenetv4_lr3e-4_wd1e-4/
+* Device: cuda
+* Metadata -> Train imgs: 108 | Val imgs: 12 | Test imgs: 30
+* Train percentiles p1: [205.0, 152.0, 89.0, 62.0] | p99: [732.0, 598.0, 552.0, 672.0]
+* Split patches -> Train: 110484 | Val: 12276 | Test: 30690
+* Training FPN-MobileNetV4, exp.1
+  Epoch:   1/100 | Train Loss: 1.6504 | Val Loss: 2.3249 | Acc: 0.4582
+  Epoch:   2/100 | Train Loss: 1.4413 | Val Loss: 2.4576 | Acc: 0.4292
+EarlyStopping counter: 1 out of 20
+  Epoch:   3/100 | Train Loss: 1.3587 | Val Loss: 2.5949 | Acc: 0.4578
+EarlyStopping counter: 2 out of 20
+  Epoch:   4/100 | Train Loss: 1.2965 | Val Loss: 2.4887 | Acc: 0.4460
+EarlyStopping counter: 3 out of 20
+  Epoch:   5/100 | Train Loss: 1.2495 | Val Loss: 2.9434 | Acc: 0.4220
+EarlyStopping counter: 4 out of 20
+  Epoch:   6/100 | Train Loss: 1.2101 | Val Loss: 2.9806 | Acc: 0.3686
+EarlyStopping counter: 5 out of 20
+  Epoch:   7/100 | Train Loss: 1.1765 | Val Loss: 2.7073 | Acc: 0.3895
+EarlyStopping counter: 6 out of 20
+  Epoch:   8/100 | Train Loss: 1.1445 | Val Loss: 2.7979 | Acc: 0.4315
+EarlyStopping counter: 7 out of 20
+  Epoch:   9/100 | Train Loss: 1.1166 | Val Loss: 2.7945 | Acc: 0.3700
+EarlyStopping counter: 8 out of 20
+  Epoch:  10/100 | Train Loss: 1.0906 | Val Loss: 2.9117 | Acc: 0.3900
+EarlyStopping counter: 9 out of 20
+  Epoch:  11/100 | Train Loss: 1.0664 | Val Loss: 2.8398 | Acc: 0.3857
+EarlyStopping counter: 10 out of 20
+  Epoch:  12/100 | Train Loss: 1.0443 | Val Loss: 2.7444 | Acc: 0.4350
+EarlyStopping counter: 11 out of 20
+  Epoch:  13/100 | Train Loss: 1.0207 | Val Loss: 2.8682 | Acc: 0.4249
+EarlyStopping counter: 12 out of 20
+  Epoch:  14/100 | Train Loss: 1.0019 | Val Loss: 2.9861 | Acc: 0.4044
+EarlyStopping counter: 13 out of 20
+  Epoch:  15/100 | Train Loss: 0.9801 | Val Loss: 3.0540 | Acc: 0.3702
+EarlyStopping counter: 14 out of 20
+  Epoch:  16/100 | Train Loss: 0.9635 | Val Loss: 3.0072 | Acc: 0.3874
+EarlyStopping counter: 15 out of 20
+  Epoch:  17/100 | Train Loss: 0.9433 | Val Loss: 3.0165 | Acc: 0.4071
+EarlyStopping counter: 16 out of 20
+  Epoch:  18/100 | Train Loss: 0.9284 | Val Loss: 3.1538 | Acc: 0.3722
+EarlyStopping counter: 17 out of 20
+  Epoch:  19/100 | Train Loss: 0.9113 | Val Loss: 3.1396 | Acc: 0.3753
+EarlyStopping counter: 18 out of 20
+  Epoch:  20/100 | Train Loss: 0.8933 | Val Loss: 3.0271 | Acc: 0.3602
+EarlyStopping counter: 19 out of 20
+  Epoch:  21/100 | Train Loss: 0.8777 | Val Loss: 2.8233 | Acc: 0.3920
+EarlyStopping counter: 20 out of 20
+  -> Early stopping triggered at epoch 21!
+* Restored best model weights (Val Loss: 2.3249)
+* Testing MobileNetV4, exp.1
+* Results exp.1:
+  Pixel Accuracy (OA): 30.66%
+  Mean Accuracy (AA):  7.39%
+  Mean IoU (mIoU):     3.75%
+  Freq Weighted IoU:   15.18%
+* Model saved to ./results/mobilenetv4_lr3e-4_wd1e-4/model_mobilenetv4_exp1.ckpt
+* Total time: 6825 s

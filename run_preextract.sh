@@ -5,7 +5,7 @@
 #SBATCH -N 1                                # Request 1 node
 #SBATCH -c 8                                # Request 8 CPU cores
 #SBATCH --mem=32G                           # Request 32 GB of RAM
-#SBATCH --time=02:00:00                     # Maximum runtime
+#SBATCH --time=06:00:00                     # Maximum runtime
 
 # 1. Load Python module
 module load python/3.10.8

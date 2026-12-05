@@ -18,7 +18,7 @@ def main(EXP_NUMBER, config):
     print(f"* MobileNetV4 exp: {EXP_NUMBER}")
 
     # Directory and parameter configuration from config.json
-    raw_patches_dir = config.get("PATCHES_DIR", "$STORE/patches_1024")
+    raw_patches_dir = config.get("PATCHES_DIR", "$STORE/patches_224")
     PATCHES_DIR = os.path.expandvars(raw_patches_dir)
 
     # SAMPLES format: [train_proportion, val_proportion]
@@ -27,12 +27,17 @@ def main(EXP_NUMBER, config):
     default_epochs = config.get("EPOCHS", 50)
     EPOCHS = config.get("MOBILENETV4_EPOCHS", default_epochs)
 
-    default_batch_size = config.get("BATCH_SIZE", 4)
+    default_batch_size = config.get("BATCH_SIZE", 16)
     BATCH_SIZE = config.get("MOBILENETV4_BATCH_SIZE", default_batch_size)
 
-    PATCH_SIZE = config.get("PATCH_SIZE", 1024)
-    PATIENCE = config.get("PATIENCE", 5)
+    default_transform_flag = config.get("TRANSFORM_FLAG", False)
+    TRANSFORM_FLAG = config.get("MOBILENETV4_TRANSFORM_FLAG", default_transform_flag)
+
+    PATCH_SIZE = config.get("PATCH_SIZE", 224)
+    PATIENCE = config.get("PATIENCE", 20)
     ADA = config.get("ADA", 3)
+    LR = config.get("MOBILENETV4_LR", 1e-4)
+    WEIGHT_DECAY = config.get("MOBILENETV4_WEIGHT_DECAY", 1e-4)
     OUTPUTDIR = config.get("OUTPUTDIR", "./results/")
     os.makedirs(OUTPUTDIR, exist_ok=True)
 
@@ -42,6 +47,8 @@ def main(EXP_NUMBER, config):
     print(f"* Epochs: {EPOCHS}")
     print(f"* Batch Size: {BATCH_SIZE}")
     print(f"* Patch Size: {PATCH_SIZE}")
+    print(f"* Learning Rate: {LR} | Weight Decay: {WEIGHT_DECAY}")
+    print(f"* Transform Flag (train): {TRANSFORM_FLAG}")
     print(f"* Early Stopping Patience: {PATIENCE}")
     print(f"* ADA (LR Scheduler): {ADA}")
     print(f"* Output Directory: {OUTPUTDIR}")
@@ -74,7 +81,7 @@ def main(EXP_NUMBER, config):
     val_patches_dir = os.path.join(PATCHES_DIR, "val")
     test_patches_dir = os.path.join(PATCHES_DIR, "test")
 
-    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=False)
+    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=TRANSFORM_FLAG)
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
 
     if os.path.isdir(val_patches_dir) and len(os.listdir(val_patches_dir)) > 0:
@@ -103,7 +110,7 @@ def main(EXP_NUMBER, config):
 
     # Loss, optimizer, scheduler, and Early Stopping
     criterion = nn.CrossEntropyLoss(ignore_index=255)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
 
     if ADA == 2:
         scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[EPOCHS // 2, (5 * EPOCHS) // 6], gamma=0.1)
