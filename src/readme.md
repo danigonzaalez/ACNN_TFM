@@ -35,30 +35,33 @@ The `config.json` file centralizes dataset paths, train/validation split proport
 ```json
 {
     "EXP_NUMBER": 1,
-    "models": ["prithvi"],
+    "models": ["mobilenetv4"],
     "train_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw",
     "train_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks",
     "test_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw",
     "test_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks",
-    "PATCHES_DIR": "$STORE/patches_1024",
+    "PATCHES_DIR": "$STORE/patches_224",
     "SAMPLES": [0.9, 0.1],
-    "EPOCHS": 3,
-    "BATCH_SIZE": 4,
-    "PATCH_SIZE": 1024,
-    "PATIENCE": 5,
+    "EPOCHS": 50,
+    "BATCH_SIZE": 64,
+    "PATCH_SIZE": 224,
+    "PATIENCE": 20,
     "ADA": 3,
-    "OUTPUTDIR": "./results/",
+    "OUTPUTDIR": "./results/mobilenetv4_baseline/",
 
-    "MOBILENETV4_EPOCHS": 50,
-    "MOBILENETV4_BATCH_SIZE": 4,
+    "MOBILENETV4_EPOCHS": 100,
+    "MOBILENETV4_BATCH_SIZE": 64,
+    "MOBILENETV4_LR": 0.0001,
+    "MOBILENETV4_WEIGHT_DECAY": 0.0001,
 
-    "PRITHVI_EPOCHS": 3,
-    "PRITHVI_BATCH_SIZE": 4,
+    "PRITHVI_EPOCHS": 50,
+    "PRITHVI_BATCH_SIZE": 64,
     "PRITHVI_LR": 0.0001,
     "PRITHVI_WEIGHT_DECAY": 0.1,
     "DECODER_CHANNELS": 256,
     "BANDS": ["RED", "GREEN", "BLUE", "NIR_NARROW"],
-    "NECK_INDICES": [5, 11, 17, 23]
+    "NECK_INDICES": [5, 11, 17, 23],
+    "HEAD_DROPOUT": 0.1
 }
 ```
 
@@ -97,10 +100,52 @@ python main.py --config config.json --models mobilenetv4
 Or submit training jobs via Slurm (for GPU training runs, e.g., NVIDIA A100):
 
 ```bash
-sbatch run_job.sh
+sbatch --job-name=mobilenetv4 run_job.sh config.json
 ```
 
-**Note:** Make sure `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` is exported in your launch script when training with small batch sizes and large spatial dimensions (`1024x1024`)
+**Note:** Make sure `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` is exported in your launch script when training with small batch sizes and large spatial dimensions
+
+### Step 3: Plot Results & Reconstruct Test Predictions (`plot_results.py`)
+
+Use `plot_results.py` (from `src/` with your virtual environment active) to plot evaluation metrics from a results JSON, compare individual patch masks, or run patch-wise inference on a full test scene. The script can stitch the predicted patches together, crop padding back to the original `(V, H)` dimensions, and optionally save the ground truth map independently.
+
+#### A. Plot segmentation metrics and per-class accuracy from JSON
+
+```bash
+python plot_results.py \
+  --filename ./results/mobilenetv4_baseline/results_<timestamp>.json \
+  --config config.json
+```
+
+#### B. Reconstruct a full test image by running inference on all its patches
+
+```bash
+python plot_results.py \
+  --patches_dir "$STORE/patches_224/test" \
+  --test_img_idx 0 \
+  --checkpoint "./results/mobilenetv4_baseline/model_mobilenetv4_exp1.ckpt" \
+  --model mobilenetv4 \
+  --batch_size 64 \
+  --full_pred_out "./results/mobilenetv4_baseline/test_img000_pred.png" \
+  --full_gt_out "./results/mobilenetv4_baseline/test_img000_gt.png" \
+  --full_rgb_out "./results/mobilenetv4_baseline/test_img000_rgb.png"
+```
+
+Output arguments:
+
+- `--full_pred_out`: saves the full reconstructed prediction map, with padding removed.
+- `--full_gt_out`: optional; saves the reconstructed ground truth map in a separate PNG file for side-by-side inspection.
+- `--full_rgb_out`: optional; saves the reconstructed RGB preview from the input patches.
+
+#### C. Compare a single predicted patch against ground truth and RGB
+
+```bash
+python plot_results.py \
+  --pred path/to/pred_patch.npy \
+  --gt "$STORE/patches_224/test/img000_p0050_mask.npy" \
+  --rgb "$STORE/patches_224/test/img000_p0050_img.npy" \
+  --vis_out "./results/patch_050_comparison.png"
+```
 
 ## 5. Outputs & Tracking
 

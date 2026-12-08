@@ -27,7 +27,7 @@ def main(EXP_NUMBER, config):
     default_epochs = config.get("EPOCHS", 50)
     EPOCHS = config.get("MOBILENETV4_EPOCHS", default_epochs)
 
-    default_batch_size = config.get("BATCH_SIZE", 16)
+    default_batch_size = config.get("BATCH_SIZE", 64)
     BATCH_SIZE = config.get("MOBILENETV4_BATCH_SIZE", default_batch_size)
 
     default_transform_flag = config.get("TRANSFORM_FLAG", False)

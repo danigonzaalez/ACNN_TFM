@@ -121,9 +121,6 @@ def main(config):
             
             print(f"{model_name:<20} {m_OA:<15.2f} {m_AA:<15.2f} {m_mIoU:<15.2f} {m_fwIoU:<15.2f}")
 
-    # Plot the results (COMENTADO: eran gráficos heredados de Anomaly Detection)
-    # plr.plot_results(results_file, config=config)
-
     return None
 
 

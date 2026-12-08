@@ -68,11 +68,10 @@ def extract_split_patches(
         tqdm(list(zip(image_paths, mask_paths)), desc=f"Extracting -> {out_dir}")
     ):
         raw_data = np.fromfile(img_path, dtype="int32", offset=12)
+
         full_image = raw_data.reshape((V, H, B))
 
         full_mask = np.array(Image.open(mask_path), dtype=np.int64)
-        if full_mask.shape == (H, V):
-            full_mask = full_mask.T
 
         if full_image.shape[:2] != full_mask.shape:
             raise ValueError(
@@ -150,7 +149,7 @@ def main():
     store_env = os.environ.get("STORE", "/mnt/netapp2/Store_uni/home/usc/ci/dgf")
     out_root = args.out_root or os.path.join(store_env, f"patches_{patch_size}")
 
-    H, V, B = 6908, 7300, 4
+    H, V, B = 7300, 6908, 4
 
     train_images, train_masks, val_images, val_masks = build_splits(train_dir, train_gt_dir, samples)
     test_images = sorted(glob.glob(os.path.join(test_dir, "*.raw")))

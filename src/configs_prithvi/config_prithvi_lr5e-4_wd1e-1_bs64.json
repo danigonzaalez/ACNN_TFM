@@ -1,0 +1,26 @@
+{
+    "EXP_NUMBER": 1,
+    "models": ["prithvi"],
+    "train_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw",
+    "train_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks",
+    "test_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw",
+    "test_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks",
+    "PATCHES_DIR": "$STORE/patches_224",
+    "SAMPLES": [0.9, 0.1],
+    "EPOCHS": 50,
+    "BATCH_SIZE": 64,
+    "PATCH_SIZE": 224,
+    "PATIENCE": 20,
+    "ADA": 3,
+    "TRANSFORM_FLAG": true,
+    "OUTPUTDIR": "./results/prithvi_lr5e-4_wd1e-1_bs64/",
+
+    "PRITHVI_EPOCHS": 50,
+    "PRITHVI_BATCH_SIZE": 64,
+    "PRITHVI_LR": 0.0005,
+    "PRITHVI_WEIGHT_DECAY": 0.1,
+    "PRITHVI_HEAD_DROPOUT": 0.1,
+    "DECODER_CHANNELS": 256,
+    "BANDS": ["RED", "GREEN", "BLUE", "NIR_NARROW"],
+    "NECK_INDICES": [5, 11, 17, 23]
+}

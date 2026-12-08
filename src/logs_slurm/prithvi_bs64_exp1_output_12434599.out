@@ -1,0 +1,16 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12434599. Previous errors about TMPDIR can be discarded
+Initiating training with config: config_prithvi_lr1e-4_wd1e-1_bs64.json (job: prithvi_bs64_exp1, id: 12434599)...
+EXP_NUMBER: 1
+Patches Directory: $STORE/patches_224
+Raw Train Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw
+Raw Train GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks
+Raw Test Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw
+Raw Test GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks
+[1/1] Testing model prithvi
+Experiment 1/1 for model prithvi
+* Means and deviations (1 exp):
+
+Summary of the Segmentation results:
+Model                OA (%)          AA (%)          mIoU (%)        fwIoU (%)      
+prithvi              83.27           56.08           46.46           72.79          
+Training finished.

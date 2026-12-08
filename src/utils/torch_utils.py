@@ -60,7 +60,7 @@ class PreextractedPatchDataset(Dataset):
 # PYTORCH - UTILS
 # -----------------------------------------------------------------
 
-def compute_band_percentiles(image_paths, H=6908, V=7300, B=4, q_low=1.0, q_high=99.0, max_pixels_per_image=800_000):
+def compute_band_percentiles(image_paths, H=7300, V=6908, B=4, q_low=1.0, q_high=99.0, max_pixels_per_image=800_000):
     """
     Computes per-band (q_low, q_high) percentiles over training images to avoid data leakage.
     Samples pixels per full image to keep memory usage and runtime reasonable.

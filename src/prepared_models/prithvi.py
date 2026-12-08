@@ -156,7 +156,7 @@ def main(EXP_NUMBER, config):
     default_epochs = config.get("EPOCHS", 50)
     EPOCHS = config.get("PRITHVI_EPOCHS", default_epochs)
 
-    default_batch_size = config.get("BATCH_SIZE", 16)
+    default_batch_size = config.get("BATCH_SIZE", 64)
     BATCH_SIZE = config.get("PRITHVI_BATCH_SIZE", default_batch_size)
 
     default_transform_flag = config.get("TRANSFORM_FLAG", False)
@@ -168,6 +168,7 @@ def main(EXP_NUMBER, config):
     LR = config.get("PRITHVI_LR", 1e-4)
     WEIGHT_DECAY = config.get("PRITHVI_WEIGHT_DECAY", 0.1)
     DECODER_CHANNELS = config.get("DECODER_CHANNELS", 256)
+    HEAD_DROPOUT = config.get("HEAD_DROPOUT", 0.1)
     OUTPUTDIR = config.get("OUTPUTDIR", "./results/")
     os.makedirs(OUTPUTDIR, exist_ok=True)
 
@@ -240,7 +241,7 @@ def main(EXP_NUMBER, config):
         neck_indices=NECK_INDICES,
         decoder_channels=DECODER_CHANNELS,
         num_classes=nclases,
-        head_dropout=0.1,
+        head_dropout=HEAD_DROPOUT,
     ).to(device)
 
     criterion = nn.CrossEntropyLoss(ignore_index=255)

@@ -29,4 +29,4 @@ python main.py --config "${CONFIG_FILE}"
 echo "Training finished."
 
 
-# Execution example: sbatch --job-name=mobilenetv4_lr3e-4_wd1e-4 run_job.sh config_mnv4_lr3e-4.json
+# Execution example: sbatch --job-name=mobilenetv4_lr3e-4_wd1e-4 run_job.sh configs_mobilenetv4/config_mnv4_lr3e-4_wd1e-4_bs64.json
