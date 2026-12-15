@@ -1,0 +1,81 @@
+* Prithvi exp: 1
+* Patches Directory: /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224
+* Samples proportions: [0.9, 0.1]
+* Epochs: 50
+* Batch Size: 64
+* Patch Size: 224
+* Learning Rate: 0.0001 | Weight Decay: 0.1
+* Transform Flag (train): True
+* Early Stopping Patience: 20
+* ADA (LR Scheduler): 3
+* Bands: ['RED', 'GREEN', 'BLUE', 'NIR_NARROW'] | Neck Indices: [5, 11, 17, 23]
+* Output Directory: ./results/prithvi_lr1e-4_wd1e-1_bs64/
+* Device: cuda
+* Metadata -> Train imgs: 108 | Val imgs: 12 | Test imgs: 30
+* Train percentiles p1: [205.0, 152.0, 89.0, 62.0] | p99: [732.0, 598.0, 552.0, 672.0]
+* Split patches -> Train: 110484 | Val: 12276 | Test: 30690
+* Training Prithvi-EO-V2-300 (UperNetDecoder), exp.1
+  Epoch:   1/50 | Train Loss: 0.4655 | Val Loss: 0.4291 | Acc: 0.8719
+  Epoch:   2/50 | Train Loss: 0.2944 | Val Loss: 0.5483 | Acc: 0.8224
+EarlyStopping counter: 1 out of 20
+  Epoch:   3/50 | Train Loss: 0.2543 | Val Loss: 0.4224 | Acc: 0.8704
+  Epoch:   4/50 | Train Loss: 0.2305 | Val Loss: 0.3866 | Acc: 0.8782
+  Epoch:   5/50 | Train Loss: 0.2072 | Val Loss: 0.4402 | Acc: 0.8723
+EarlyStopping counter: 1 out of 20
+  Epoch:   6/50 | Train Loss: 0.1935 | Val Loss: 0.3978 | Acc: 0.8754
+EarlyStopping counter: 2 out of 20
+  Epoch:   7/50 | Train Loss: 0.1807 | Val Loss: 0.3919 | Acc: 0.8863
+EarlyStopping counter: 3 out of 20
+  Epoch:   8/50 | Train Loss: 0.1712 | Val Loss: 0.3930 | Acc: 0.8803
+EarlyStopping counter: 4 out of 20
+  Epoch:   9/50 | Train Loss: 0.1612 | Val Loss: 0.3267 | Acc: 0.8913
+  Epoch:  10/50 | Train Loss: 0.1511 | Val Loss: 0.5034 | Acc: 0.8449
+EarlyStopping counter: 1 out of 20
+  Epoch:  11/50 | Train Loss: 0.1474 | Val Loss: 0.5081 | Acc: 0.8733
+EarlyStopping counter: 2 out of 20
+  Epoch:  12/50 | Train Loss: 0.1383 | Val Loss: 0.4423 | Acc: 0.8801
+EarlyStopping counter: 3 out of 20
+  Epoch:  13/50 | Train Loss: 0.1307 | Val Loss: 0.3754 | Acc: 0.8840
+EarlyStopping counter: 4 out of 20
+  Epoch:  14/50 | Train Loss: 0.1260 | Val Loss: 0.3526 | Acc: 0.8918
+EarlyStopping counter: 5 out of 20
+  Epoch:  15/50 | Train Loss: 0.1182 | Val Loss: 0.4624 | Acc: 0.8801
+EarlyStopping counter: 6 out of 20
+  Epoch:  16/50 | Train Loss: 0.1157 | Val Loss: 0.4413 | Acc: 0.8796
+EarlyStopping counter: 7 out of 20
+  Epoch:  17/50 | Train Loss: 0.1081 | Val Loss: 0.3768 | Acc: 0.9041
+EarlyStopping counter: 8 out of 20
+  Epoch:  18/50 | Train Loss: 0.1041 | Val Loss: 0.4332 | Acc: 0.8860
+EarlyStopping counter: 9 out of 20
+  Epoch:  19/50 | Train Loss: 0.1005 | Val Loss: 0.4046 | Acc: 0.8842
+EarlyStopping counter: 10 out of 20
+  Epoch:  20/50 | Train Loss: 0.0939 | Val Loss: 0.4558 | Acc: 0.8816
+EarlyStopping counter: 11 out of 20
+  Epoch:  21/50 | Train Loss: 0.0897 | Val Loss: 0.4140 | Acc: 0.8895
+EarlyStopping counter: 12 out of 20
+  Epoch:  22/50 | Train Loss: 0.0875 | Val Loss: 0.4493 | Acc: 0.8937
+EarlyStopping counter: 13 out of 20
+  Epoch:  23/50 | Train Loss: 0.0813 | Val Loss: 0.5227 | Acc: 0.8816
+EarlyStopping counter: 14 out of 20
+  Epoch:  24/50 | Train Loss: 0.0770 | Val Loss: 0.4329 | Acc: 0.8968
+EarlyStopping counter: 15 out of 20
+  Epoch:  25/50 | Train Loss: 0.0741 | Val Loss: 0.4440 | Acc: 0.8934
+EarlyStopping counter: 16 out of 20
+  Epoch:  26/50 | Train Loss: 0.0705 | Val Loss: 0.4336 | Acc: 0.8991
+EarlyStopping counter: 17 out of 20
+  Epoch:  27/50 | Train Loss: 0.0677 | Val Loss: 0.4673 | Acc: 0.8999
+EarlyStopping counter: 18 out of 20
+  Epoch:  28/50 | Train Loss: 0.0618 | Val Loss: 0.4559 | Acc: 0.8905
+EarlyStopping counter: 19 out of 20
+  Epoch:  29/50 | Train Loss: 0.0607 | Val Loss: 0.5338 | Acc: 0.8898
+EarlyStopping counter: 20 out of 20
+  -> Early stopping triggered at epoch 29!
+* Restored best model weights (Val Loss: 0.3267)
+* Testing Prithvi-EO-V2-300 (UperNetDecoder), exp.1
+* Results exp.1:
+  Pixel Accuracy (OA): 82.06%
+  Mean Accuracy (AA):  59.47%
+  Mean IoU (mIoU):     49.13%
+  Freq Weighted IoU:   71.16%
+* Model saved to ./results/prithvi_lr1e-4_wd1e-1_bs64/model_prithvi_exp1.ckpt
+* Total time: 82729 s

@@ -1,0 +1,119 @@
+* Prithvi exp: 1
+* Patches Directory: /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224
+* Samples proportions: [0.9, 0.1]
+* Epochs: 50
+* Batch Size: 64
+* Patch Size: 224
+* Learning Rate: 0.0005 | Weight Decay: 0.1
+* Transform Flag (train): True
+* Early Stopping Patience: 20
+* ADA (LR Scheduler): 3
+* Bands: ['RED', 'GREEN', 'BLUE', 'NIR_NARROW'] | Neck Indices: [5, 11, 17, 23]
+* Output Directory: ./results/prithvi_lr5e-4_wd1e-1_bs64/
+* Device: cuda
+* Metadata -> Train imgs: 108 | Val imgs: 12 | Test imgs: 30
+* Train percentiles p1: [205.0, 152.0, 89.0, 62.0] | p99: [732.0, 598.0, 552.0, 672.0]
+* Split patches -> Train: 110484 | Val: 12276 | Test: 30690
+* Training Prithvi-EO-V2-300 (UperNetDecoder), exp.1
+  Epoch:   1/50 | Train Loss: 0.7551 | Val Loss: 1.2685 | Acc: 0.6541
+  Epoch:   2/50 | Train Loss: 0.5251 | Val Loss: 1.3774 | Acc: 0.6336
+EarlyStopping counter: 1 out of 20
+  Epoch:   3/50 | Train Loss: 0.4435 | Val Loss: 1.1760 | Acc: 0.6519
+  Epoch:   4/50 | Train Loss: 0.4016 | Val Loss: 1.3599 | Acc: 0.6512
+EarlyStopping counter: 1 out of 20
+  Epoch:   5/50 | Train Loss: 0.3697 | Val Loss: 1.2533 | Acc: 0.6427
+EarlyStopping counter: 2 out of 20
+  Epoch:   6/50 | Train Loss: 0.3442 | Val Loss: 1.1855 | Acc: 0.6930
+EarlyStopping counter: 3 out of 20
+  Epoch:   7/50 | Train Loss: 0.3277 | Val Loss: 1.0073 | Acc: 0.7018
+  Epoch:   8/50 | Train Loss: 0.3108 | Val Loss: 1.7269 | Acc: 0.4956
+EarlyStopping counter: 1 out of 20
+  Epoch:   9/50 | Train Loss: 0.2975 | Val Loss: 1.4302 | Acc: 0.6501
+EarlyStopping counter: 2 out of 20
+  Epoch:  10/50 | Train Loss: 0.2853 | Val Loss: 1.9306 | Acc: 0.4756
+EarlyStopping counter: 3 out of 20
+  Epoch:  11/50 | Train Loss: 0.2742 | Val Loss: 0.8901 | Acc: 0.7399
+  Epoch:  12/50 | Train Loss: 0.2668 | Val Loss: 1.2472 | Acc: 0.6690
+EarlyStopping counter: 1 out of 20
+  Epoch:  13/50 | Train Loss: 0.2538 | Val Loss: 0.8462 | Acc: 0.7331
+  Epoch:  14/50 | Train Loss: 0.2467 | Val Loss: 0.6785 | Acc: 0.7982
+  Epoch:  15/50 | Train Loss: 0.2398 | Val Loss: 1.1911 | Acc: 0.6686
+EarlyStopping counter: 1 out of 20
+  Epoch:  16/50 | Train Loss: 0.2318 | Val Loss: 1.2041 | Acc: 0.6837
+EarlyStopping counter: 2 out of 20
+  Epoch:  17/50 | Train Loss: 0.2255 | Val Loss: 0.9909 | Acc: 0.7366
+EarlyStopping counter: 3 out of 20
+  Epoch:  18/50 | Train Loss: 0.2200 | Val Loss: 1.0774 | Acc: 0.7290
+EarlyStopping counter: 4 out of 20
+  Epoch:  19/50 | Train Loss: 0.2110 | Val Loss: 1.2201 | Acc: 0.6907
+EarlyStopping counter: 5 out of 20
+  Epoch:  20/50 | Train Loss: 0.2047 | Val Loss: 1.2815 | Acc: 0.6748
+EarlyStopping counter: 6 out of 20
+  Epoch:  21/50 | Train Loss: 0.1998 | Val Loss: 0.8149 | Acc: 0.7438
+EarlyStopping counter: 7 out of 20
+  Epoch:  22/50 | Train Loss: 0.1918 | Val Loss: 0.9683 | Acc: 0.7698
+EarlyStopping counter: 8 out of 20
+  Epoch:  23/50 | Train Loss: 0.1858 | Val Loss: 0.8538 | Acc: 0.7590
+EarlyStopping counter: 9 out of 20
+  Epoch:  24/50 | Train Loss: 0.1791 | Val Loss: 0.9694 | Acc: 0.7782
+EarlyStopping counter: 10 out of 20
+  Epoch:  25/50 | Train Loss: 0.1742 | Val Loss: 0.9663 | Acc: 0.7299
+EarlyStopping counter: 11 out of 20
+  Epoch:  26/50 | Train Loss: 0.1657 | Val Loss: 1.2106 | Acc: 0.7573
+EarlyStopping counter: 12 out of 20
+  Epoch:  27/50 | Train Loss: 0.1623 | Val Loss: 1.5327 | Acc: 0.6481
+EarlyStopping counter: 13 out of 20
+  Epoch:  28/50 | Train Loss: 0.1555 | Val Loss: 0.9444 | Acc: 0.7687
+EarlyStopping counter: 14 out of 20
+  Epoch:  29/50 | Train Loss: 0.1467 | Val Loss: 0.9247 | Acc: 0.7994
+EarlyStopping counter: 15 out of 20
+  Epoch:  30/50 | Train Loss: 0.1428 | Val Loss: 0.9017 | Acc: 0.7974
+EarlyStopping counter: 16 out of 20
+  Epoch:  31/50 | Train Loss: 0.1369 | Val Loss: 0.8038 | Acc: 0.8034
+EarlyStopping counter: 17 out of 20
+  Epoch:  32/50 | Train Loss: 0.1297 | Val Loss: 0.8094 | Acc: 0.8077
+EarlyStopping counter: 18 out of 20
+  Epoch:  33/50 | Train Loss: 0.1256 | Val Loss: 0.6592 | Acc: 0.8522
+  Epoch:  34/50 | Train Loss: 0.1205 | Val Loss: 0.7175 | Acc: 0.8319
+EarlyStopping counter: 1 out of 20
+  Epoch:  35/50 | Train Loss: 0.1141 | Val Loss: 0.8116 | Acc: 0.7951
+EarlyStopping counter: 2 out of 20
+  Epoch:  36/50 | Train Loss: 0.1088 | Val Loss: 0.6964 | Acc: 0.8564
+EarlyStopping counter: 3 out of 20
+  Epoch:  37/50 | Train Loss: 0.1040 | Val Loss: 0.6858 | Acc: 0.8359
+EarlyStopping counter: 4 out of 20
+  Epoch:  38/50 | Train Loss: 0.1000 | Val Loss: 0.7704 | Acc: 0.8298
+EarlyStopping counter: 5 out of 20
+  Epoch:  39/50 | Train Loss: 0.0955 | Val Loss: 0.7333 | Acc: 0.8455
+EarlyStopping counter: 6 out of 20
+  Epoch:  40/50 | Train Loss: 0.0916 | Val Loss: 0.7418 | Acc: 0.8424
+EarlyStopping counter: 7 out of 20
+  Epoch:  41/50 | Train Loss: 0.0880 | Val Loss: 0.9530 | Acc: 0.8265
+EarlyStopping counter: 8 out of 20
+  Epoch:  42/50 | Train Loss: 0.0849 | Val Loss: 0.8024 | Acc: 0.8429
+EarlyStopping counter: 9 out of 20
+  Epoch:  43/50 | Train Loss: 0.0819 | Val Loss: 0.7808 | Acc: 0.8516
+EarlyStopping counter: 10 out of 20
+  Epoch:  44/50 | Train Loss: 0.0795 | Val Loss: 0.8045 | Acc: 0.8373
+EarlyStopping counter: 11 out of 20
+  Epoch:  45/50 | Train Loss: 0.0775 | Val Loss: 0.8092 | Acc: 0.8461
+EarlyStopping counter: 12 out of 20
+  Epoch:  46/50 | Train Loss: 0.0758 | Val Loss: 0.8219 | Acc: 0.8474
+EarlyStopping counter: 13 out of 20
+  Epoch:  47/50 | Train Loss: 0.0745 | Val Loss: 0.8222 | Acc: 0.8393
+EarlyStopping counter: 14 out of 20
+  Epoch:  48/50 | Train Loss: 0.0736 | Val Loss: 0.8431 | Acc: 0.8414
+EarlyStopping counter: 15 out of 20
+  Epoch:  49/50 | Train Loss: 0.0730 | Val Loss: 0.8237 | Acc: 0.8415
+EarlyStopping counter: 16 out of 20
+  Epoch:  50/50 | Train Loss: 0.0726 | Val Loss: 0.8134 | Acc: 0.8446
+EarlyStopping counter: 17 out of 20
+* Restored best model weights (Val Loss: 0.6592)
+* Testing Prithvi-EO-V2-300 (UperNetDecoder), exp.1
+* Results exp.1:
+  Pixel Accuracy (OA): 77.81%
+  Mean Accuracy (AA):  47.89%
+  Mean IoU (mIoU):     37.88%
+  Freq Weighted IoU:   65.69%
+* Model saved to ./results/prithvi_lr5e-4_wd1e-1_bs64/model_prithvi_exp1.ckpt
+* Total time: 142880 s

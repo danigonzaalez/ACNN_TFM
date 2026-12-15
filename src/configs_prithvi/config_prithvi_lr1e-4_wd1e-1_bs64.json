@@ -13,7 +13,7 @@
     "PATIENCE": 20,
     "ADA": 3,
     "TRANSFORM_FLAG": true,
-    "OUTPUTDIR": "./results/prithvi_baseline/",
+    "OUTPUTDIR": "./results/prithvi_lr1e-4_wd1e-1_bs64/",
 
     "PRITHVI_EPOCHS": 50,
     "PRITHVI_BATCH_SIZE": 64,
