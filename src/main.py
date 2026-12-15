@@ -8,6 +8,7 @@ import torch
 
 from prepared_models.mobilenetv4 import main as mobilenetv4
 from prepared_models.prithvi import main as prithvi
+from prepared_models.mobilenetv4_kd import main as mobilenetv4_kd
 
 from utils.torch_utils import accuracy_mean_deviation
 from utils.general_utils import calculate_seg_mean_dev, NumpyEncoder
@@ -16,6 +17,7 @@ from utils.general_utils import calculate_seg_mean_dev, NumpyEncoder
 model_functions = {
     "mobilenetv4": mobilenetv4,
     "prithvi": prithvi,
+    "mobilenetv4_kd": mobilenetv4_kd,
 }
 
 
@@ -43,7 +45,8 @@ def main(config):
         OA = [0] * EXP_NUMBER
         AA = [0] * EXP_NUMBER
         aa = [0] * EXP_NUMBER
-        seg_stats = [{}] * EXP_NUMBER
+        seg_stats = [None] * EXP_NUMBER
+        class_iou = [None] * EXP_NUMBER
 
         for exp in range(EXP_NUMBER):
             print(f"Experiment {exp + 1}/{EXP_NUMBER} for model {model}")
@@ -58,37 +61,51 @@ def main(config):
                         result = model_function(EXP_NUMBER, config)
 
                         # Unpack based on the length of the result
-                        if len(result) == 4:
+                        if len(result) == 5:
+                            OA[exp], AA[exp], aa[exp], seg_stats[exp], class_iou[exp] = result
+                        elif len(result) == 4:
                             OA[exp], AA[exp], aa[exp], seg_stats[exp] = result
+                            class_iou[exp] = None
                         else:
                             OA[exp], AA[exp], aa[exp] = result
-                            seg_stats[exp] = None  # Set to None if not present
+                            seg_stats[exp] = None
+                            class_iou[exp] = None
 
             except KeyError:
                 print(f"Model {model} not found. Skipping...")
-                # Skip to the next model
                 continue
             except torch.cuda.OutOfMemoryError:
                 print(f"CUDA OutOfMemoryError during model {model} (exp {EXP_NUMBER}). Aborting.")
                 raise
             except Exception as e:
                 print(f"An error occurred while testing model {model}: {e}")
-                # print traceback
                 import traceback
                 traceback.print_exc()
-                # Skip to the next model
                 continue
 
         # Add the evaluation metrics to the global results
-        OAm, AAm, OAd, AAd, aam, aad = accuracy_mean_deviation(OA, AA, aa)
-        results[model] = {
-            "OA": OAm,
-            "AA": AAm,
-            "class_aa": aam,
-            "OA_dev": OAd,
-            "AA_dev": AAd,
-            "class_aa_dev": aad,
-        }
+        if class_iou[0] is not None:
+            OAm, AAm, OAd, AAd, aam, aad, ioum, ioud = accuracy_mean_deviation(OA, AA, aa, class_iou)
+            results[model] = {
+                "OA": OAm,
+                "AA": AAm,
+                "class_aa": aam,
+                "class_iou": ioum,
+                "OA_dev": OAd,
+                "AA_dev": AAd,
+                "class_aa_dev": aad,
+                "class_iou_dev": ioud,
+            }
+        else:
+            OAm, AAm, OAd, AAd, aam, aad = accuracy_mean_deviation(OA, AA, aa)
+            results[model] = {
+                "OA": OAm,
+                "AA": AAm,
+                "class_aa": aam,
+                "OA_dev": OAd,
+                "AA_dev": AAd,
+                "class_aa_dev": aad,
+            }
 
         if seg_stats[0] is not None:
             # Calculate the mean and deviation of the Segmentation results
@@ -105,20 +122,20 @@ def main(config):
     with open(results_file, "w") as f:
         json.dump(results, f, indent=4, cls=NumpyEncoder)
 
-    # Print clean summary of the Segmentation results (this could go on a function in plot_results.py)
+    # Print clean summary of the Segmentation results
     print("\nSummary of the Segmentation results:")
     print(f"{'Model':<20} {'OA (%)':<15} {'AA (%)':<15} {'mIoU (%)':<15} {'fwIoU (%)':<15}")
     for model_name in models:
         if model_name in results:
             m_OA = np.mean(results[model_name]["OA"])
             m_AA = np.mean(results[model_name]["AA"])
-            
+
             seg_res = results[model_name].get("Seg_results", {})
-            
+
             # general_utils.calculate_seg_mean_dev creates {"mean": X, "std_dev": Y}
             m_mIoU = seg_res.get("mIoU", {}).get("mean", 0)
             m_fwIoU = seg_res.get("fwIoU", {}).get("mean", 0)
-            
+
             print(f"{model_name:<20} {m_OA:<15.2f} {m_AA:<15.2f} {m_mIoU:<15.2f} {m_fwIoU:<15.2f}")
 
     return None
@@ -135,7 +152,7 @@ if __name__ == "__main__":
         config = json.load(open(args.config))
     else:
         config = {}
-        
+
     # Override models in config if passed by command line
     if args.models:
         config["models"] = args.models

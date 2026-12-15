@@ -101,30 +101,45 @@ def update_lr(optimizer, lr):
     for param_group in optimizer.param_groups:
         param_group["lr"] = lr
 
-def accuracy_mean_deviation(OA, AA, aa):
-    """Calculates the mean and standard deviation for the experiments."""
+def accuracy_mean_deviation(OA, AA, aa, class_iou=None):
+    """Calculates the mean and standard deviation for the experiments (OA, AA, per-class AA, and optionally per-class IoU)."""
     n = len(OA)
-    nclases = len(aa[0])
+    nclases = len(aa[0]) if n > 0 else 0
     print(f"* Means and deviations ({n} exp):")
+
     if n == 0:
+        if class_iou is not None:
+            return (0, 0, 0, 0, [0] * nclases, [0] * nclases, [0] * nclases, [0] * nclases)
         return (0, 0, 0, 0, [0] * nclases, [0] * nclases)
-    elif n == 1:
+
+    if n == 1:
+        if class_iou is not None:
+            return (OA[0], AA[0], 0, 0, aa[0], [0] * nclases, class_iou[0], [0] * nclases)
         return (OA[0], AA[0], 0, 0, aa[0], [0] * nclases)
-    
+
     # Means
     OAm = sum(OA) / n
     AAm = sum(AA) / n
     aam = [sum(aa[i][j] for i in range(n)) / n for j in range(nclases)]
-    
+
     # Deviations (n-1)
-    OAd = math.sqrt(sum((OA[i] - OAm)**2 for i in range(n)) / (n - 1)) if n > 1 else 0
-    AAd = math.sqrt(sum((AA[i] - AAm)**2 for i in range(n)) / (n - 1)) if n > 1 else 0
-    aad = [math.sqrt(sum((aa[i][j] - aam[j])**2 for i in range(n)) / (n - 1)) if n > 1 else 0 for j in range(nclases)]
-    
+    OAd = math.sqrt(sum((OA[i] - OAm) ** 2 for i in range(n)) / (n - 1))
+    AAd = math.sqrt(sum((AA[i] - AAm) ** 2 for i in range(n)) / (n - 1))
+    aad = [math.sqrt(sum((aa[i][j] - aam[j]) ** 2 for i in range(n)) / (n - 1)) for j in range(nclases)]
+
+    if class_iou is not None:
+        ioum = [sum(class_iou[i][j] for i in range(n)) / n for j in range(nclases)]
+        ioud = [math.sqrt(sum((class_iou[i][j] - ioum[j]) ** 2 for i in range(n)) / (n - 1)) for j in range(nclases)]
+
+        for j in range(1, nclases):
+            print(f"  Class {j:02d}: AA={aam[j]:02.02f}±{aad[j]:02.02f} | IoU={ioum[j]:02.02f}±{ioud[j]:02.02f}")
+        print(f"  OA={OAm:02.02f}±{OAd:02.02f}, AA={AAm:02.02f}±{AAd:02.02f}")
+        return (OAm, AAm, OAd, AAd, aam, aad, ioum, ioud)
+
     for j in range(1, nclases):
         print(f"  Class {j:02d}: {aam[j]:02.02f}±{aad[j]:02.02f}")
     print(f"  OA={OAm:02.02f}±{OAd:02.02f}, AA={AAm:02.02f}±{AAd:02.02f}")
-    
+
     return (OAm, AAm, OAd, AAd, aam, aad)
 
 class EarlyStopping:

@@ -123,7 +123,7 @@ def main(EXP_NUMBER, config):
 
     # Train the model
     print(f"* Training FPN-MobileNetV4, exp.{EXP_NUMBER}")
-    history = {'train_loss': [], 'val_loss': [], 'val_acc': []}
+    history = {'train_loss': [], 'val_loss': [], 'val_acc': [], 'val_miou': []}
 
     # Initialize best model weights for saving the best model based on validation loss
     best_val_loss = float("inf")
@@ -154,36 +154,37 @@ def main(EXP_NUMBER, config):
         # Dense validation phase
         if val_loader is not None:
             model.eval()
-            val_loss, correct, total = 0.0, 0, 0
+            val_loss = 0.0
+            val_metric_calculator = SegmentationMetrics(num_classes=nclases, ignore_index=255)
             with torch.no_grad():
                 for inputs, labels in tqdm(val_loader, desc=f"Epoch {epoch+1}/{EPOCHS} [Val]"):
                     inputs = inputs.to(device, non_blocking=True)
                     labels = labels.to(device, non_blocking=True)
-                    
+
                     outputs = model(inputs)
                     loss = criterion(outputs, labels)
 
                     val_loss += loss.item()
-                    
-                    preds = outputs.argmax(dim=1) 
-                    
-                    valid_mask = (labels != 255) & (labels >= 0)
-                    correct += (preds[valid_mask] == labels[valid_mask]).sum().item()
-                    total += valid_mask.sum().item()
-                    
-            avg_val_loss = val_loss / len(val_loader)
-            avg_val_acc = correct / (total + 1e-10)
+                    val_metric_calculator.update(outputs, labels)
 
-            # Save the best model weights based on validation loss
+            avg_val_loss = val_loss / len(val_loader)
+            val_global_metrics, _ = val_metric_calculator.get_results()
+            avg_val_acc = val_global_metrics["pAcc"]
+            avg_val_miou = val_global_metrics["mIoU"]
+
             if avg_val_loss < best_val_loss - early_stopping.min_delta:
                 best_val_loss = avg_val_loss
                 best_model_weights = copy.deepcopy(model.state_dict())
 
-            history['val_loss'].append(avg_val_loss)
-            history['val_acc'].append(avg_val_acc)
+            history["val_loss"].append(avg_val_loss)
+            history["val_acc"].append(avg_val_acc)
+            history["val_miou"].append(avg_val_miou)
 
-            print(f"  Epoch: {epoch+1:3d}/{EPOCHS} | Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f} | Acc: {avg_val_acc:.4f}")
-            
+            print(
+                f"  Epoch: {epoch+1:3d}/{EPOCHS} | Train Loss: {avg_train_loss:.4f} | "
+                f"Val Loss: {avg_val_loss:.4f} | OA: {avg_val_acc:.4f} | mIoU: {avg_val_miou:.4f}"
+            )
+
             early_stopping(avg_val_loss)
             if early_stopping.early_stop:
                 print(f"  -> Early stopping triggered at epoch {epoch+1}!")
@@ -228,6 +229,7 @@ def main(EXP_NUMBER, config):
     print(f"  Freq Weighted IoU:   {fwIoU:.2f}%")
     
     class_aa = [0.0] + (per_class_metrics['acc'] * 100).tolist()
+    class_iou = [0.0] + (per_class_metrics["iou"] * 100).tolist()
     
     torch.save(model.state_dict(), os.path.join(OUTPUTDIR, f"model_mobilenetv4_exp{EXP_NUMBER}.ckpt"))
     print(f"* Model saved to {os.path.join(OUTPUTDIR, f'model_mobilenetv4_exp{EXP_NUMBER}.ckpt')}")
@@ -240,4 +242,4 @@ def main(EXP_NUMBER, config):
         "fwIoU": fwIoU
     }
     
-    return (pAcc, mAcc, class_aa, segmentation_stats)
+    return (pAcc, mAcc, class_aa, segmentation_stats, class_iou)

@@ -82,7 +82,7 @@ def _get_25_class_cmap():
 
 
 def plot_results(filename, config=None):
-    """Plot segmentation metrics (OA, AA, mIoU, fwIoU) and per-class accuracy."""
+    """Plot segmentation metrics (OA, AA, mIoU, fwIoU), per-class accuracy, and per-class IoU."""
     with open(filename, "r") as f:
         results = json.load(f)
 
@@ -157,6 +157,7 @@ def plot_results(filename, config=None):
     plt.close(fig)
     print(f"Saved metrics plot to: {metrics_path}")
 
+    # Per-Class Accuracy bar chart
     if num_classes > 0:
         fig_cls, ax_cls = plt.subplots(figsize=(18, 7))
         x = np.arange(num_classes)
@@ -186,7 +187,47 @@ def plot_results(filename, config=None):
         cls_path = _get_out_path(filename, "per_class_aa", config)
         plt.savefig(cls_path, dpi=200)
         plt.close(fig_cls)
-        print(f"Saved per-class plot to: {cls_path}")
+        print(f"Saved per-class AA plot to: {cls_path}")
+
+    # Per-Class IoU bar chart
+    num_iou_classes = max((len(results[m].get("class_iou", [])) for m in models), default=0)
+    if num_iou_classes > 0:
+        if num_iou_classes == 24:
+            iou_class_labels = MODEL_CLASS_LABELS
+        elif num_iou_classes == 25:
+            iou_class_labels = [RAW_CLASS_NAMES[i] for i in range(25)]
+        else:
+            iou_class_labels = [f"Class {i}" for i in range(num_iou_classes)]
+
+        fig_iou, ax_iou = plt.subplots(figsize=(18, 7))
+        x = np.arange(num_iou_classes)
+        width = 0.8 / max(len(models), 1)
+
+        for i, model in enumerate(models):
+            class_iou = results[model].get("class_iou", [0.0] * num_iou_classes)
+            class_iou_dev = results[model].get("class_iou_dev", [0.0] * num_iou_classes)
+            offset = (i - (len(models) - 1) / 2) * width
+            ax_iou.bar(
+                x + offset,
+                class_iou[:num_iou_classes],
+                width=width,
+                yerr=class_iou_dev[:num_iou_classes],
+                label=model,
+                color=colors[i],
+                capsize=2,
+            )
+
+        ax_iou.set_title("Per-Class IoU (FiveBillionPixels)", fontsize=14)
+        ax_iou.set_ylabel("Class IoU (%)")
+        ax_iou.set_xticks(x)
+        ax_iou.set_xticklabels(iou_class_labels, rotation=45, ha="right", fontsize=9)
+        ax_iou.legend()
+        plt.tight_layout()
+
+        iou_path = _get_out_path(filename, "per_class_iou", config)
+        plt.savefig(iou_path, dpi=200)
+        plt.close(fig_iou)
+        print(f"Saved per-class IoU plot to: {iou_path}")
 
     print("\nSummary of segmentation results:")
     print(f"{'Model':25}\t{'OA (%)':8}\t{'AA (%)':8}\t{'mIoU (%)':8}\t{'fwIoU (%)':9}")
@@ -205,6 +246,15 @@ def plot_results(filename, config=None):
         for idx, label in enumerate(class_labels):
             val = class_aa[idx] if idx < len(class_aa) else 0.0
             print(f"  {label:24}: {val:6.2f}%")
+
+    if num_iou_classes > 0:
+        print("\nPer-class IoU:")
+        for model, res in results.items():
+            print(f"\n--- {model} ---")
+            class_iou = res.get("class_iou", [])
+            for idx, label in enumerate(iou_class_labels):
+                val = class_iou[idx] if idx < len(class_iou) else 0.0
+                print(f"  {label:24}: {val:6.2f}%")
 
 
 def _to_raw_class_vis(arr):
@@ -296,7 +346,7 @@ def _sorted_patches_for_image(patches_dir, img_idx, suffix="_img.npy"):
 def _build_model(model_name, checkpoint_path, device, num_classes=24, in_channels=4):
     """Instantiates supported segmentation architecture and loads checkpoint weights."""
     name = model_name.lower()
-    if name in ("mobilenetv4", "mnv4", "fpn_mobilenetv4"):
+    if name in ("mobilenetv4", "mnv4", "fpn_mobilenetv4", "mobilenetv4_kd"):
         import segmentation_models_pytorch as smp
 
         model = smp.FPN(
@@ -557,3 +607,54 @@ if __name__ == "__main__":
 
     if args.pred is not None:
         plot_prediction_comparison(args.pred, args.gt, args.rgb, args.vis_out)
+
+
+"""
+Usage examples (run from `src/`):
+
+1. Plot global metrics (OA, AA, mIoU, fwIoU), per-class AA, and per-class IoU from a results JSON:
+    python plot_results.py \
+        --filename ./results/prithvi_baseline/results_20261208_213457.json \
+        --config configs_prithvi/config_prithvi_lr1e-4_wd1e-1_bs64.json
+
+2. Run full-image patch inference, stitch the scene, and save Prediction, GT, and RGB maps:
+   - MobileNetV4:
+    python plot_results.py \
+        --patches_dir "$STORE/patches_224/test" \
+        --test_img_idx 0 \
+        --checkpoint "./results/mobilenetv4_baseline/model_mobilenetv4_exp1.ckpt" \
+        --model mobilenetv4 \
+        --batch_size 64 \
+        --full_pred_out "./results/mobilenetv4_baseline/test_img000_pred.png" \
+        --full_gt_out "./results/mobilenetv4_baseline/test_img000_gt.png" \
+        --full_rgb_out "./results/mobilenetv4_baseline/test_img000_rgb.png"
+
+   - Prithvi-EO-V2-300:
+    python plot_results.py \
+        --patches_dir "$STORE/patches_224/test" \
+        --test_img_idx 0 \
+        --checkpoint "./results/prithvi_baseline/model_prithvi_exp1.ckpt" \
+        --model prithvi \
+        --batch_size 64 \
+        --full_pred_out "./results/prithvi_baseline/test_img000_pred.png" \
+        --full_gt_out "./results/prithvi_baseline/test_img000_gt.png" \
+        --full_rgb_out "./results/prithvi_baseline/test_img000_rgb.png"
+
+   - MobileNetV4 KD (student):
+    python plot_results.py \
+        --patches_dir "$STORE/patches_224/test" \
+        --test_img_idx 0 \
+        --checkpoint "./results/mobilenetv4_kd/model_mobilenetv4_kd_exp1.ckpt" \
+        --model mobilenetv4_kd \
+        --batch_size 64 \
+        --full_pred_out "./results/mobilenetv4_kd/test_img000_pred.png" \
+        --full_gt_out "./results/mobilenetv4_kd/test_img000_gt.png" \
+        --full_rgb_out "./results/mobilenetv4_kd/test_img000_rgb.png"
+
+3. Visualize and compare a single saved prediction mask (.npy or image) against GT and RGB:
+    python plot_results.py \
+        --pred ./results/sample_pred.npy \
+        --gt "$STORE/patches_224/test/img000_p0000_mask.npy" \
+        --rgb "$STORE/patches_224/test/img000_p0000_img.npy" \
+        --vis_out ./results/sample_comparison.png
+"""
