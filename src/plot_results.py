@@ -17,32 +17,33 @@ import torch
 from tqdm import tqdm
 
 # Original FiveBillionPixels class names (0: unlabeled, 1..24: semantic classes)
+# Percentages from Five-Billion-Pixels paper (Table 1)
 RAW_CLASS_NAMES = {
     0: "0: unlabeled",
-    1: "1: industrial area",
-    2: "2: paddy field",
-    3: "3: irrigated field",
-    4: "4: dry cropland",
-    5: "5: garden land",
-    6: "6: arbor forest",
-    7: "7: shrub forest",
-    8: "8: park",
-    9: "9: natural meadow",
-    10: "10: artificial meadow",
-    11: "11: river",
-    12: "12: urban residential",
-    13: "13: lake",
-    14: "14: pond",
-    15: "15: fish pond",
-    16: "16: snow",
-    17: "17: bareland",
-    18: "18: rural residential",
-    19: "19: stadium",
-    20: "20: square",
-    21: "21: road",
-    22: "22: overpass",
-    23: "23: railway station",
-    24: "24: airport",
+    1: "1: industrial area (3.57%)",
+    2: "2: paddy field (2.40%)",
+    3: "3: irrigated field (37.26%)",
+    4: "4: dry cropland (6.65%)",
+    5: "5: garden land (0.91%)",
+    6: "6: arbor forest (8.05%)",
+    7: "7: shrub forest (3.80%)",
+    8: "8: park (0.05%)",
+    9: "9: natural meadow (1.65%)",
+    10: "10: artificial meadow (0.36%)",
+    11: "11: river (5.08%)",
+    12: "12: urban residential (5.60%)",
+    13: "13: lake (9.87%)",
+    14: "14: pond (1.03%)",
+    15: "15: fish pond (1.12%)",
+    16: "16: snow (0.03%)",
+    17: "17: bareland (4.16%)",
+    18: "18: rural residential (4.39%)",
+    19: "19: stadium (0.02%)",
+    20: "20: square (0.02%)",
+    21: "21: road (3.57%)",
+    22: "22: overpass (0.23%)",
+    23: "23: railway station (0.08%)",
+    24: "24: airport (0.09%)",
 }
 
 # Model outputs indices 0..23 corresponding to raw classes 1..24
@@ -245,7 +246,7 @@ def plot_results(filename, config=None):
         class_aa = res.get("class_aa", [])
         for idx, label in enumerate(class_labels):
             val = class_aa[idx] if idx < len(class_aa) else 0.0
-            print(f"  {label:24}: {val:6.2f}%")
+            print(f"  {label:32}: {val:6.2f}%")
 
     if num_iou_classes > 0:
         print("\nPer-class IoU:")
@@ -254,7 +255,7 @@ def plot_results(filename, config=None):
             class_iou = res.get("class_iou", [])
             for idx, label in enumerate(iou_class_labels):
                 val = class_iou[idx] if idx < len(class_iou) else 0.0
-                print(f"  {label:24}: {val:6.2f}%")
+                print(f"  {label:32}: {val:6.2f}%")
 
 
 def _to_raw_class_vis(arr):
