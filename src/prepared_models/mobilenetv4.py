@@ -34,6 +34,7 @@ def main(EXP_NUMBER, config):
     TRANSFORM_FLAG = config.get("MOBILENETV4_TRANSFORM_FLAG", default_transform_flag)
 
     PATCH_SIZE = config.get("PATCH_SIZE", 224)
+    TRAIN_SUBSET_FILE = config.get("TRAIN_SUBSET_FILE", None)
     PATIENCE = config.get("PATIENCE", 20)
     ADA = config.get("ADA", 3)
     LR = config.get("MOBILENETV4_LR", 1e-4)
@@ -81,7 +82,7 @@ def main(EXP_NUMBER, config):
     val_patches_dir = os.path.join(PATCHES_DIR, "val")
     test_patches_dir = os.path.join(PATCHES_DIR, "test")
 
-    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=TRANSFORM_FLAG)
+    train_dataset = PreextractedPatchDataset(train_patches_dir, transform_flag=TRANSFORM_FLAG, subset_file=TRAIN_SUBSET_FILE)
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
 
     if os.path.isdir(val_patches_dir) and len(os.listdir(val_patches_dir)) > 0:

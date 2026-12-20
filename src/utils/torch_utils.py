@@ -1,5 +1,6 @@
 import glob
 import os
+import json
 import numpy as np
 import torch
 from torch.utils.data import Dataset
@@ -18,12 +19,20 @@ class PreextractedPatchDataset(Dataset):
     Dataset that loads pre-extracted image patches (*_img.npy) and mask patches
     (*_mask.npy) from disk for fast semantic segmentation training and evaluation.
     """
-    def __init__(self, patches_dir, transform_flag=False):
+    def __init__(self, patches_dir, transform_flag=False, subset_file=None):
         self.patches_dir = patches_dir
         self.transform_flag = transform_flag
 
-        self.img_paths = sorted(glob.glob(os.path.join(patches_dir, "*_img.npy")))
-        self.mask_paths = sorted(glob.glob(os.path.join(patches_dir, "*_mask.npy")))
+        if subset_file is not None:
+            subset_path = os.path.expandvars(subset_file)
+            with open(subset_path, "r") as f:
+                data = json.load(f)
+            patch_ids = data["patch_ids"] if isinstance(data, dict) else data
+            self.img_paths = [os.path.join(patches_dir, f"{pid}_img.npy") for pid in patch_ids]
+            self.mask_paths = [os.path.join(patches_dir, f"{pid}_mask.npy") for pid in patch_ids]
+        else:
+            self.img_paths = sorted(glob.glob(os.path.join(patches_dir, "*_img.npy")))
+            self.mask_paths = sorted(glob.glob(os.path.join(patches_dir, "*_mask.npy")))
 
         if len(self.img_paths) == 0:
             raise ValueError(f"No '*_img.npy' patch files found in directory: {patches_dir}")

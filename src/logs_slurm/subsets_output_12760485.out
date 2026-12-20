@@ -1,0 +1,117 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12760485. Previous errors about TMPDIR can be discarded
+Initiating stratified subset generation...
+
+=== Subset 10% (11049/110484 patches) -> /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224/subsets/train_subset_10.json ===
+Class                    | Full (%) |  Sub (%) |     Diff
+---------------------------------------------------------
+1: industrial area       |    2.993 |    3.095 |   +0.102
+2: paddy field           |    2.008 |    1.957 |   -0.050
+3: irrigated field       |   38.111 |   37.787 |   -0.324
+4: dry cropland          |    7.758 |    7.776 |   +0.018
+5: garden land           |    1.006 |    1.045 |   +0.039
+6: arbor forest          |    8.326 |    8.407 |   +0.081
+7: shrub forest          |    4.198 |    4.283 |   +0.084
+8: park                  |    0.040 |    0.041 |   +0.002
+9: natural meadow        |    1.882 |    1.759 |   -0.123
+10: artificial meadow    |    0.286 |    0.292 |   +0.006
+11: river                |    4.207 |    4.236 |   +0.029
+12: urban residential    |    4.897 |    4.775 |   -0.122
+13: lake                 |    9.062 |    8.985 |   -0.077
+14: pond                 |    0.748 |    0.747 |   -0.001
+15: fish pond            |    1.021 |    1.090 |   +0.069
+16: snow                 |    0.046 |    0.050 |   +0.004
+17: bareland             |    5.192 |    5.265 |   +0.073
+18: rural residential    |    4.474 |    4.601 |   +0.126
+19: stadium              |    0.015 |    0.019 |   +0.004
+20: square               |    0.017 |    0.019 |   +0.001
+21: road                 |    3.332 |    3.380 |   +0.048
+22: overpass             |    0.206 |    0.199 |   -0.006
+23: railway station      |    0.076 |    0.061 |   -0.015
+24: airport              |    0.096 |    0.129 |   +0.032
+Max abs diff: 0.3237% | Mean abs diff: 0.0599%
+
+=== Subset 25% (27621/110484 patches) -> /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224/subsets/train_subset_25.json ===
+Class                    | Full (%) |  Sub (%) |     Diff
+---------------------------------------------------------
+1: industrial area       |    2.993 |    3.069 |   +0.076
+2: paddy field           |    2.008 |    1.980 |   -0.028
+3: irrigated field       |   38.111 |   37.995 |   -0.116
+4: dry cropland          |    7.758 |    7.674 |   -0.085
+5: garden land           |    1.006 |    1.091 |   +0.085
+6: arbor forest          |    8.326 |    8.436 |   +0.110
+7: shrub forest          |    4.198 |    4.193 |   -0.005
+8: park                  |    0.040 |    0.035 |   -0.004
+9: natural meadow        |    1.882 |    1.818 |   -0.064
+10: artificial meadow    |    0.286 |    0.278 |   -0.008
+11: river                |    4.207 |    4.179 |   -0.029
+12: urban residential    |    4.897 |    4.834 |   -0.064
+13: lake                 |    9.062 |    9.125 |   +0.063
+14: pond                 |    0.748 |    0.769 |   +0.021
+15: fish pond            |    1.021 |    1.044 |   +0.023
+16: snow                 |    0.046 |    0.043 |   -0.003
+17: bareland             |    5.192 |    5.259 |   +0.067
+18: rural residential    |    4.474 |    4.424 |   -0.050
+19: stadium              |    0.015 |    0.016 |   +0.001
+20: square               |    0.017 |    0.018 |   +0.000
+21: road                 |    3.332 |    3.346 |   +0.015
+22: overpass             |    0.206 |    0.211 |   +0.005
+23: railway station      |    0.076 |    0.070 |   -0.006
+24: airport              |    0.096 |    0.094 |   -0.002
+Max abs diff: 0.1161% | Mean abs diff: 0.0387%
+
+=== Subset 50% (55243/110484 patches) -> /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224/subsets/train_subset_50.json ===
+Class                    | Full (%) |  Sub (%) |     Diff
+---------------------------------------------------------
+1: industrial area       |    2.993 |    2.980 |   -0.014
+2: paddy field           |    2.008 |    2.017 |   +0.010
+3: irrigated field       |   38.111 |   38.078 |   -0.033
+4: dry cropland          |    7.758 |    7.736 |   -0.023
+5: garden land           |    1.006 |    1.018 |   +0.012
+6: arbor forest          |    8.326 |    8.335 |   +0.009
+7: shrub forest          |    4.198 |    4.212 |   +0.013
+8: park                  |    0.040 |    0.038 |   -0.002
+9: natural meadow        |    1.882 |    1.820 |   -0.062
+10: artificial meadow    |    0.286 |    0.285 |   -0.001
+11: river                |    4.207 |    4.172 |   -0.036
+12: urban residential    |    4.897 |    4.911 |   +0.014
+13: lake                 |    9.062 |    9.116 |   +0.054
+14: pond                 |    0.748 |    0.751 |   +0.003
+15: fish pond            |    1.021 |    1.025 |   +0.004
+16: snow                 |    0.046 |    0.052 |   +0.006
+17: bareland             |    5.192 |    5.272 |   +0.080
+18: rural residential    |    4.474 |    4.433 |   -0.042
+19: stadium              |    0.015 |    0.015 |   -0.000
+20: square               |    0.017 |    0.020 |   +0.002
+21: road                 |    3.332 |    3.328 |   -0.003
+22: overpass             |    0.206 |    0.208 |   +0.003
+23: railway station      |    0.076 |    0.078 |   +0.002
+24: airport              |    0.096 |    0.099 |   +0.003
+Max abs diff: 0.0802% | Mean abs diff: 0.0179%
+Stratified subset generation finished.
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 12760485)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 12760485
+Cluster: finisterrae3
+User/Group: usccidgf/usc
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:40
+CPU Efficiency: 2.87% of 00:23:12 core-walltime
+Job Wall-clock time: 00:05:48
+Memory Utilized: 49.82 MB
+Memory Efficiency: 0.61% of 8.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

@@ -83,6 +83,20 @@ Or via Slurm:
 sbatch run_preextract.sh
 ```
 
+### Step 1b (Optional): Generate Stratified Training Subsets
+
+For low-data regime experiments (e.g., 10%, 25%, and 50% of the training data), generate nested stratified subsets of the pre-extracted training patches. Each patch is stratified by its rarest present class to preserve the original per-class pixel distribution without duplicating `.npy` files on disk:
+
+```bash
+python create_stratified_subsets.py
+```
+
+Or via Slurm:
+
+```bash
+sbatch run_subsets.sh
+```
+
 ### Step 2: Train Models
 
 Once patch pre-extraction completes, run training locally or on a compute node:
