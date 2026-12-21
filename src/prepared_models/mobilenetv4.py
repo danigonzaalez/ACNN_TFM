@@ -45,6 +45,7 @@ def main(EXP_NUMBER, config):
     # Config logging
     print(f"* Patches Directory: {PATCHES_DIR}")
     print(f"* Samples proportions: {SAMPLES}")
+    print(f"* Train Subset File: {TRAIN_SUBSET_FILE}")
     print(f"* Epochs: {EPOCHS}")
     print(f"* Batch Size: {BATCH_SIZE}")
     print(f"* Patch Size: {PATCH_SIZE}")

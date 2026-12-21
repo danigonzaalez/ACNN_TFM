@@ -48,9 +48,19 @@ def main(EXP_NUMBER, config):
     if TEACHER_CKPT is None or not os.path.isfile(TEACHER_CKPT):
         raise FileNotFoundError(f"Teacher checkpoint not found at: {TEACHER_CKPT}")
 
+    # Config logging
+    print(f"* Patches Directory: {PATCHES_DIR}")
+    print(f"* Samples proportions: {SAMPLES}")
+    print(f"* Train Subset File: {TRAIN_SUBSET_FILE}")
+    print(f"* Epochs: {EPOCHS}")
+    print(f"* Batch Size: {BATCH_SIZE}")
+    print(f"* Patch Size: {PATCH_SIZE}")
+    print(f"* Learning Rate: {LR} | Weight Decay: {WEIGHT_DECAY}")
+    print(f"* Transform Flag (train): {TRANSFORM_FLAG}")
+    print(f"* Early Stopping Patience: {PATIENCE}")
+    print(f"* ADA (LR Scheduler): {ADA}")
     print(f"* Teacher Checkpoint: {TEACHER_CKPT}")
     print(f"* KD Temperature (T): {T} | KD Alpha (CE Weight): {ALPHA}")
-    print(f"* Learning Rate: {LR} | Weight Decay: {WEIGHT_DECAY}")
     print(f"* Output Directory: {OUTPUTDIR}")
 
     time_start = time.time()
@@ -61,6 +71,17 @@ def main(EXP_NUMBER, config):
     print(f"* Device: {device}")
 
     nclases = 24
+
+    # Optional: read metadata.json if present to log pre-extracted percentiles and image counts
+    meta_path = os.path.join(PATCHES_DIR, "metadata.json")
+    if os.path.isfile(meta_path):
+        with open(meta_path, "r") as mf:
+            meta = json.load(mf)
+        print(
+            f"* Metadata -> Train imgs: {meta.get('num_train_images')} | "
+            f"Val imgs: {meta.get('num_val_images')} | Test imgs: {meta.get('num_test_images')}"
+        )
+        print(f"* Train percentiles p1: {meta.get('p_low')} | p99: {meta.get('p_high')}")
 
     # ---------------------------------------------------------
     # 1. DATALOADERS
@@ -80,6 +101,12 @@ def main(EXP_NUMBER, config):
 
     test_dataset = PreextractedPatchDataset(test_patches_dir, transform_flag=False)
     test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=4, pin_memory=True)
+
+    val_len = len(val_dataset) if val_loader is not None else 0
+    print(
+        f"* Split patches -> Train: {len(train_dataset)} | "
+        f"Val: {val_len} | Test: {len(test_dataset)}"
+    )
 
     # ---------------------------------------------------------
     # 2. MODEL DEFINITION (TEACHER & STUDENT)
@@ -127,6 +154,9 @@ def main(EXP_NUMBER, config):
         scheduler = None
 
     early_stopping = EarlyStopping(patience=PATIENCE, min_delta=0.0001)
+
+    # Train the model
+    print(f"* Training FPN-MobileNetV4 with KD, exp.{EXP_NUMBER}")
     history = {'train_loss': [], 'val_loss': [], 'val_acc': [], 'val_miou': []}
 
     best_val_loss = float("inf")

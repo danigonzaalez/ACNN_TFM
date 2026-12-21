@@ -9,6 +9,7 @@ import json
 import os
 import re
 from datetime import datetime
+import textwrap
 
 import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm, ListedColormap
@@ -140,7 +141,7 @@ def plot_results(filename, config=None):
     axes[1, 1].set_ylabel("fwIoU (%)")
 
     if config is not None:
-        config_text = json.dumps(config)
+        config_text = textwrap.fill(json.dumps(config), width=180)
         fig.text(
             0.5,
             0.005,
@@ -148,7 +149,7 @@ def plot_results(filename, config=None):
             ha="center",
             va="bottom",
             fontsize=6,
-            wrap=True,
+            parse_math=False,
             bbox=dict(facecolor="white", alpha=0.6),
         )
 
