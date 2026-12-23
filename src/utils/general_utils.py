@@ -28,7 +28,8 @@ def calculate_seg_mean_dev(seg_results):
     # Calculate mean and standard deviation for each key
     stats = {}
     for key, values in results_by_key.items():
-        stats[key] = {"mean": np.mean(values), "std_dev": np.std(values)}
+        ddof = 1 if len(values) > 1 else 0
+        stats[key] = {"mean": float(np.mean(values)), "std_dev": float(np.std(values, ddof=ddof))}
 
     return stats
 

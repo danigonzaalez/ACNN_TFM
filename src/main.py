@@ -58,7 +58,7 @@ def main(config):
 
                 with open(f"log/results_{model}_{timestamp}.txt", "w") as f:
                     with contextlib.redirect_stdout(f):
-                        result = model_function(EXP_NUMBER, config)
+                        result = model_function(exp + 1, config)
 
                         # Unpack based on the length of the result
                         if len(result) == 5:
@@ -75,13 +75,17 @@ def main(config):
                 print(f"Model {model} not found. Skipping...")
                 continue
             except torch.cuda.OutOfMemoryError:
-                print(f"CUDA OutOfMemoryError during model {model} (exp {EXP_NUMBER}). Aborting.")
+                print(f"CUDA OutOfMemoryError during model {model} (exp {exp + 1}). Aborting.")
                 raise
             except Exception as e:
                 print(f"An error occurred while testing model {model}: {e}")
                 import traceback
                 traceback.print_exc()
                 continue
+
+            # Clear GPU memory cache after each experiment
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
         # Add the evaluation metrics to the global results
         if class_iou[0] is not None:
@@ -137,6 +141,21 @@ def main(config):
             m_fwIoU = seg_res.get("fwIoU", {}).get("mean", 0)
 
             print(f"{model_name:<20} {m_OA:<15.2f} {m_AA:<15.2f} {m_mIoU:<15.2f} {m_fwIoU:<15.2f}")
+
+            # Print efficiency metrics if available
+            t_tot = seg_res.get("train_time_total_s", {})
+            t_eff = seg_res.get("train_time_effective_s", {})
+            mem = seg_res.get("peak_gpu_mem_mb", {})
+            t_inf = seg_res.get("test_inference_time_s", {})
+            fps = seg_res.get("test_fps", {})
+            print(
+                f"  -> Efficiency ({model_name}): "
+                f"Train Total={t_tot.get('mean', 0):.1f}±{t_tot.get('std_dev', 0):.1f}s | "
+                f"Train Eff={t_eff.get('mean', 0):.1f}±{t_eff.get('std_dev', 0):.1f}s | "
+                f"Peak VRAM={mem.get('mean', 0):.1f}±{mem.get('std_dev', 0):.1f}MB | "
+                f"Test Inf={t_inf.get('mean', 0):.2f}±{t_inf.get('std_dev', 0):.2f}s | "
+                f"FPS={fps.get('mean', 0):.1f}±{fps.get('std_dev', 0):.1f}"
+            )
 
     return None
 

@@ -162,6 +162,15 @@ def main(EXP_NUMBER, config):
     best_val_loss = float("inf")
     best_model_weights = copy.deepcopy(model.state_dict())
 
+    # GPU memory reset, syncronzation and training start time
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.synchronize(device)
+
+    train_start_time = time.time()
+    train_time_effective = 0.0
+    best_epoch = 0
+
     # ---------------------------------------------------------
     # 4. KD TRAINING LOOP
     # ---------------------------------------------------------
@@ -238,6 +247,10 @@ def main(EXP_NUMBER, config):
             if avg_val_loss < best_val_loss - early_stopping.min_delta:
                 best_val_loss = avg_val_loss
                 best_model_weights = copy.deepcopy(model.state_dict())
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                train_time_effective = time.time() - train_start_time
+                best_epoch = epoch + 1
 
             history["val_loss"].append(avg_val_loss)
             history["val_acc"].append(avg_val_acc)
@@ -255,6 +268,17 @@ def main(EXP_NUMBER, config):
         else:
             print(f"  Epoch: {epoch+1:3d}/{EPOCHS} | Train Loss (KD): {avg_train_loss:.4f}")
 
+    # Finish training time and get peak GPU memory usage
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+        peak_gpu_mem_mb = torch.cuda.max_memory_allocated(device) / (1024 ** 2)
+    else:
+        peak_gpu_mem_mb = 0.0
+
+    train_time_total = time.time() - train_start_time
+    if val_loader is None or best_epoch == 0:
+        train_time_effective = train_time_total
+
     if val_loader is not None:
         model.load_state_dict(best_model_weights)
         print(f"* Restored best model weights (Val Loss: {best_val_loss:.4f})")
@@ -268,15 +292,31 @@ def main(EXP_NUMBER, config):
     model.eval()
     
     metric_calculator = SegmentationMetrics(num_classes=nclases, ignore_index=255)
+
+    test_inference_time = 0.0
+    num_test_samples = 0
     
     with torch.no_grad():
         for inputs, labels in tqdm(test_loader, desc="Testing"):
             inputs = inputs.to(device, non_blocking=True)
             labels = labels.to(device, non_blocking=True)
 
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            t0 = time.perf_counter()
+
             outputs = model(inputs)
+
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            test_inference_time += time.perf_counter() - t0
+            num_test_samples += inputs.size(0)
+
             metric_calculator.update(outputs, labels)
-                
+    
+    test_fps = num_test_samples / test_inference_time if test_inference_time > 0 else 0.0
+
+    # Fetch results
     global_metrics, per_class_metrics = metric_calculator.get_results()
     
     pAcc = global_metrics['pAcc'] * 100
@@ -289,6 +329,11 @@ def main(EXP_NUMBER, config):
     print(f"  Mean Accuracy (AA):  {mAcc:.2f}%")
     print(f"  Mean IoU (mIoU):     {mIoU:.2f}%")
     print(f"  Freq Weighted IoU:   {fwIoU:.2f}%")
+    print(f"  Train Time (Total):     {train_time_total:.2f} s")
+    print(f"  Train Time (Effective): {train_time_effective:.2f} s (best epoch: {best_epoch})")
+    print(f"  Peak GPU Memory:        {peak_gpu_mem_mb:.2f} MB")
+    print(f"  Test Inference Time:    {test_inference_time:.2f} s")
+    print(f"  Test Throughput (FPS):  {test_fps:.2f} patches/s")
     
     class_aa = [0.0] + (per_class_metrics['acc'] * 100).tolist()
     class_iou = [0.0] + (per_class_metrics["iou"] * 100).tolist()
@@ -302,7 +347,12 @@ def main(EXP_NUMBER, config):
 
     segmentation_stats = {
         "mIoU": mIoU,
-        "fwIoU": fwIoU
+        "fwIoU": fwIoU,
+        "train_time_total_s": train_time_total,
+        "train_time_effective_s": train_time_effective,
+        "peak_gpu_mem_mb": peak_gpu_mem_mb,
+        "test_inference_time_s": test_inference_time,
+        "test_fps": test_fps,
     }
     
     return (pAcc, mAcc, class_aa, segmentation_stats, class_iou)
