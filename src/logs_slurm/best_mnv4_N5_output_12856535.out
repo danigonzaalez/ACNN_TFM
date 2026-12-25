@@ -1,0 +1,46 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12856535. Previous errors about TMPDIR can be discarded
+Initiating training with config: configs_mobilenetv4/config_best_mnv4_N5.json (job: best_mnv4_N5, id: 12856535)...
+EXP_NUMBER: 5
+Patches Directory: $STORE/patches_224
+Raw Train Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw
+Raw Train GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks
+Raw Test Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw
+Raw Test GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks
+[1/1] Testing model mobilenetv4
+Experiment 1/5 for model mobilenetv4
+Experiment 2/5 for model mobilenetv4
+Experiment 3/5 for model mobilenetv4
+Experiment 4/5 for model mobilenetv4
+Experiment 5/5 for model mobilenetv4
+* Means and deviations (5 exp):
+  Class 01: AA=80.20±2.59 | IoU=67.76±1.06
+  Class 02: AA=83.50±3.31 | IoU=66.55±3.46
+  Class 03: AA=95.51±1.28 | IoU=87.95±1.90
+  Class 04: AA=69.34±10.72 | IoU=65.27±10.81
+  Class 05: AA=48.58±6.14 | IoU=28.89±3.16
+  Class 06: AA=92.14±3.84 | IoU=89.11±3.32
+  Class 07: AA=32.72±8.06 | IoU=16.24±4.20
+  Class 08: AA=35.37±3.39 | IoU=30.61±2.31
+  Class 09: AA=84.40±4.63 | IoU=75.68±1.85
+  Class 10: AA=35.72±6.95 | IoU=27.74±3.81
+  Class 11: AA=56.94±7.37 | IoU=46.73±5.13
+  Class 12: AA=88.48±1.95 | IoU=74.30±1.09
+  Class 13: AA=86.22±8.34 | IoU=65.85±5.49
+  Class 14: AA=27.88±3.10 | IoU=20.56±2.84
+  Class 15: AA=76.23±7.68 | IoU=66.63±5.52
+  Class 16: AA=0.87±0.56 | IoU=0.55±0.41
+  Class 17: AA=80.69±1.76 | IoU=68.63±0.90
+  Class 18: AA=78.64±1.29 | IoU=69.48±1.16
+  Class 19: AA=21.07±7.34 | IoU=19.08±5.68
+  Class 20: AA=8.47±5.22 | IoU=6.71±3.58
+  Class 21: AA=80.37±0.78 | IoU=66.38±0.31
+  Class 22: AA=59.10±5.29 | IoU=52.25±3.21
+  Class 23: AA=46.84±5.31 | IoU=34.65±0.63
+  Class 24: AA=37.89±9.92 | IoU=32.64±7.62
+  OA=83.45±1.66, AA=58.63±1.20
+
+Summary of the Segmentation results:
+Model                OA (%)          AA (%)          mIoU (%)        fwIoU (%)      
+mobilenetv4          83.45           58.63           49.18           72.72          
+  -> Efficiency (mobilenetv4): Train Total=9322.1±568.9s | Train Eff=5737.1±571.1s | Peak VRAM=5130.3±275.5MB | Test Inf=19.97±1.55s | FPS=1543.8±108.4
+Training finished.
