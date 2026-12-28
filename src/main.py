@@ -52,11 +52,14 @@ def main(config):
             print(f"Experiment {exp + 1}/{EXP_NUMBER} for model {model}")
             try:
                 model_function = model_functions[model]
+
                 # Create log folder if it does not exist
                 os.makedirs("log", exist_ok=True)
                 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                run_name = os.path.basename(os.path.normpath(config.get("OUTPUTDIR", "default")))
+                log_path = f"log/results_{model}_{run_name}_exp{exp + 1}_{timestamp}.txt"
 
-                with open(f"log/results_{model}_{timestamp}.txt", "w") as f:
+                with open(log_path, "w") as f:
                     with contextlib.redirect_stdout(f):
                         result = model_function(exp + 1, config)
 
