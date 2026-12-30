@@ -1,0 +1,46 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12856904. Previous errors about TMPDIR can be discarded
+Initiating training with config: configs_prithvi/config_best_prithvi_N5.json (job: best_prithvi_N5, id: 12856904)...
+EXP_NUMBER: 5
+Patches Directory: $STORE/patches_224
+Raw Train Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw
+Raw Train GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks
+Raw Test Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw
+Raw Test GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks
+[1/1] Testing model prithvi
+Experiment 1/5 for model prithvi
+Experiment 2/5 for model prithvi
+Experiment 3/5 for model prithvi
+Experiment 4/5 for model prithvi
+Experiment 5/5 for model prithvi
+* Means and deviations (5 exp):
+  Class 01: AA=80.30±2.97 | IoU=71.48±1.77
+  Class 02: AA=83.89±3.93 | IoU=71.64±1.77
+  Class 03: AA=95.82±0.50 | IoU=90.06±1.02
+  Class 04: AA=78.53±7.01 | IoU=68.45±6.55
+  Class 05: AA=45.39±4.43 | IoU=32.52±2.27
+  Class 06: AA=84.52±5.05 | IoU=82.58±4.83
+  Class 07: AA=51.52±6.32 | IoU=12.82±3.03
+  Class 08: AA=37.75±10.36 | IoU=34.18±8.00
+  Class 09: AA=90.04±1.60 | IoU=82.92±1.51
+  Class 10: AA=49.82±5.60 | IoU=40.15±4.32
+  Class 11: AA=71.56±4.23 | IoU=54.84±3.97
+  Class 12: AA=90.51±2.10 | IoU=77.55±1.32
+  Class 13: AA=80.33±5.02 | IoU=66.48±3.83
+  Class 14: AA=35.83±6.16 | IoU=28.37±3.60
+  Class 15: AA=85.28±3.24 | IoU=73.51±1.56
+  Class 16: AA=0.11±0.14 | IoU=0.08±0.10
+  Class 17: AA=87.07±2.98 | IoU=75.13±2.44
+  Class 18: AA=84.39±3.25 | IoU=74.57±1.33
+  Class 19: AA=23.28±20.22 | IoU=20.44±16.87
+  Class 20: AA=4.62±8.59 | IoU=3.83±6.96
+  Class 21: AA=81.78±1.40 | IoU=67.16±1.25
+  Class 22: AA=70.72±4.13 | IoU=60.14±3.41
+  Class 23: AA=52.17±3.45 | IoU=41.49±1.57
+  Class 24: AA=49.36±11.38 | IoU=46.07±9.98
+  OA=84.96±0.90, AA=63.11±1.58
+
+Summary of the Segmentation results:
+Model                OA (%)          AA (%)          mIoU (%)        fwIoU (%)      
+prithvi              84.96           63.11           53.19           75.24          
+  -> Efficiency (prithvi): Train Total=82731.2±15236.1s | Train Eff=24905.5±15035.4s | Peak VRAM=27637.6±1268.1MB | Test Inf=246.95±0.77s | FPS=124.3±0.4
+Training finished.

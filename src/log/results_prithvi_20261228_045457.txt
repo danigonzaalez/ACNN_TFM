@@ -1,0 +1,79 @@
+* Prithvi exp: 4
+* Patches Directory: /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224
+* Samples proportions: [0.9, 0.1]
+* Epochs: 50
+* Batch Size: 64
+* Patch Size: 224
+* Learning Rate: 1e-05 | Weight Decay: 0.2
+* Transform Flag (train): True
+* Early Stopping Patience: 20
+* ADA (LR Scheduler): 3
+* Bands: ['RED', 'GREEN', 'BLUE', 'NIR_NARROW'] | Neck Indices: [5, 11, 17, 23]
+* Output Directory: /mnt/netapp2/Store_uni/home/usc/ci/dgf/results/best_prithvi_N5/
+* Device: cuda
+* Metadata -> Train imgs: 108 | Val imgs: 12 | Test imgs: 30
+* Train percentiles p1: [205.0, 152.0, 89.0, 62.0] | p99: [732.0, 598.0, 552.0, 672.0]
+* Split patches -> Train: 110484 | Val: 12276 | Test: 30690
+* Training Prithvi-EO-V2-300 (UperNetDecoder), exp.4
+  Epoch:   1/50 | Train Loss: 0.5681 | Val Loss: 0.4600 | OA: 0.8855 | mIoU: 0.4638
+  Epoch:   2/50 | Train Loss: 0.2897 | Val Loss: 0.3341 | OA: 0.9012 | mIoU: 0.5132
+  Epoch:   3/50 | Train Loss: 0.2231 | Val Loss: 0.3301 | OA: 0.8986 | mIoU: 0.5274
+  Epoch:   4/50 | Train Loss: 0.1879 | Val Loss: 0.3392 | OA: 0.8975 | mIoU: 0.5388
+EarlyStopping counter: 1 out of 20
+  Epoch:   5/50 | Train Loss: 0.1660 | Val Loss: 0.2943 | OA: 0.9121 | mIoU: 0.5427
+  Epoch:   6/50 | Train Loss: 0.1507 | Val Loss: 0.2721 | OA: 0.9156 | mIoU: 0.5643
+  Epoch:   7/50 | Train Loss: 0.1395 | Val Loss: 0.2960 | OA: 0.9150 | mIoU: 0.5731
+EarlyStopping counter: 1 out of 20
+  Epoch:   8/50 | Train Loss: 0.1277 | Val Loss: 0.3032 | OA: 0.9102 | mIoU: 0.5575
+EarlyStopping counter: 2 out of 20
+  Epoch:   9/50 | Train Loss: 0.1175 | Val Loss: 0.3062 | OA: 0.9133 | mIoU: 0.5744
+EarlyStopping counter: 3 out of 20
+  Epoch:  10/50 | Train Loss: 0.1129 | Val Loss: 0.3286 | OA: 0.9102 | mIoU: 0.5629
+EarlyStopping counter: 4 out of 20
+  Epoch:  11/50 | Train Loss: 0.1054 | Val Loss: 0.3422 | OA: 0.9072 | mIoU: 0.5556
+EarlyStopping counter: 5 out of 20
+  Epoch:  12/50 | Train Loss: 0.1023 | Val Loss: 0.3256 | OA: 0.9058 | mIoU: 0.5578
+EarlyStopping counter: 6 out of 20
+  Epoch:  13/50 | Train Loss: 0.0947 | Val Loss: 0.3348 | OA: 0.9070 | mIoU: 0.5517
+EarlyStopping counter: 7 out of 20
+  Epoch:  14/50 | Train Loss: 0.0918 | Val Loss: 0.3652 | OA: 0.8984 | mIoU: 0.5572
+EarlyStopping counter: 8 out of 20
+  Epoch:  15/50 | Train Loss: 0.0864 | Val Loss: 0.3338 | OA: 0.9097 | mIoU: 0.5592
+EarlyStopping counter: 9 out of 20
+  Epoch:  16/50 | Train Loss: 0.0836 | Val Loss: 0.3189 | OA: 0.9180 | mIoU: 0.5792
+EarlyStopping counter: 10 out of 20
+  Epoch:  17/50 | Train Loss: 0.0813 | Val Loss: 0.3606 | OA: 0.9042 | mIoU: 0.5609
+EarlyStopping counter: 11 out of 20
+  Epoch:  18/50 | Train Loss: 0.0761 | Val Loss: 0.3654 | OA: 0.9042 | mIoU: 0.5592
+EarlyStopping counter: 12 out of 20
+  Epoch:  19/50 | Train Loss: 0.0752 | Val Loss: 0.3394 | OA: 0.9135 | mIoU: 0.5799
+EarlyStopping counter: 13 out of 20
+  Epoch:  20/50 | Train Loss: 0.0701 | Val Loss: 0.3523 | OA: 0.9144 | mIoU: 0.5771
+EarlyStopping counter: 14 out of 20
+  Epoch:  21/50 | Train Loss: 0.0677 | Val Loss: 0.3800 | OA: 0.9099 | mIoU: 0.5742
+EarlyStopping counter: 15 out of 20
+  Epoch:  22/50 | Train Loss: 0.0653 | Val Loss: 0.3892 | OA: 0.9090 | mIoU: 0.5654
+EarlyStopping counter: 16 out of 20
+  Epoch:  23/50 | Train Loss: 0.0639 | Val Loss: 0.3796 | OA: 0.9097 | mIoU: 0.5669
+EarlyStopping counter: 17 out of 20
+  Epoch:  24/50 | Train Loss: 0.0604 | Val Loss: 0.3330 | OA: 0.9147 | mIoU: 0.5853
+EarlyStopping counter: 18 out of 20
+  Epoch:  25/50 | Train Loss: 0.0582 | Val Loss: 0.3966 | OA: 0.9099 | mIoU: 0.5719
+EarlyStopping counter: 19 out of 20
+  Epoch:  26/50 | Train Loss: 0.0571 | Val Loss: 0.3808 | OA: 0.9156 | mIoU: 0.5798
+EarlyStopping counter: 20 out of 20
+  -> Early stopping triggered at epoch 26!
+* Restored best model weights (Val Loss: 0.2721)
+* Testing Prithvi-EO-V2-300 (UperNetDecoder), exp.4
+* Results exp.4:
+  Pixel Accuracy (OA): 84.51%
+  Mean Accuracy (AA):  62.51%
+  Mean IoU (mIoU):     52.33%
+  Freq Weighted IoU:   74.33%
+  Train Time (Total):     75249.48 s
+  Train Time (Effective): 17470.15 s (best epoch: 6)
+  Peak GPU Memory:        28563.69 MB
+  Test Inference Time:    246.55 s
+  Test Throughput (FPS):  124.48 patches/s
+* Model saved to /mnt/netapp2/Store_uni/home/usc/ci/dgf/results/best_prithvi_N5/model_prithvi_exp4.ckpt
+* Total time: 75524 s
