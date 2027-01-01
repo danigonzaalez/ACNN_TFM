@@ -1,0 +1,17 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12911727. Previous errors about TMPDIR can be discarded
+Initiating training with config: configs_kd/config_kd_T4_a01.json (job: kd_T4_a01, id: 12911727)...
+EXP_NUMBER: 1
+Patches Directory: $STORE/patches_224
+Raw Train Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw
+Raw Train GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks
+Raw Test Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw
+Raw Test GT Directory (preextract): /mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks
+[1/1] Testing model mobilenetv4_kd
+Experiment 1/1 for model mobilenetv4_kd
+* Means and deviations (1 exp):
+
+Summary of the Segmentation results:
+Model                OA (%)          AA (%)          mIoU (%)        fwIoU (%)      
+mobilenetv4_kd       85.78           61.29           52.31           76.08          
+  -> Efficiency (mobilenetv4_kd): Train Total=108267.3±0.0s | Train Eff=86180.9±0.0s | Peak VRAM=9575.2±0.0MB | Test Inf=19.60±0.00s | FPS=1566.0±0.0
+Training finished.

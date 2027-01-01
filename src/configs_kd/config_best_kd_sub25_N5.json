@@ -1,0 +1,33 @@
+{
+    "EXP_NUMBER": 5,
+    "models": ["mobilenetv4_kd"],
+    "train_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_16bit_raw",
+    "train_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/train_grayscale_masks",
+    "test_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_16bit_raw",
+    "test_gt_dir": "/mnt/lustre/scratch/nlsas/home/usc/ci/dgf/FiveBillionPixels/test_grayscale_masks",
+    "PATCHES_DIR": "$STORE/patches_224",
+    "SAMPLES": [0.9, 0.1],
+    "EPOCHS": 50,
+    "BATCH_SIZE": 64,
+    "PATCH_SIZE": 224,
+    "PATIENCE": 20,
+    "ADA": 3,
+    "TRANSFORM_FLAG": true,
+    "TRAIN_SUBSET_FILE": "$STORE/patches_224/subsets/train_subset_25.json",
+    "OUTPUTDIR": "./results/best_kd_sub25_N5/",
+
+    "MOBILENETV4_EPOCHS": 100,
+    "MOBILENETV4_BATCH_SIZE": 64,
+    "MOBILENETV4_LR": 0.003,
+    "MOBILENETV4_WEIGHT_DECAY": 0.001,
+
+    "DECODER_CHANNELS": 256,
+    "BANDS": ["RED", "GREEN", "BLUE", "NIR_NARROW"],
+    "NECK_INDICES": [5, 11, 17, 23],
+
+    "KNOWLEDGE_DISTILLATION": {
+        "TEACHER_CKPT": "./results/prithvi_lr1e-5_wd2e-1_bs64/model_prithvi_exp1.ckpt",
+        "TEMPERATURE": 4.0,
+        "ALPHA": 0.5
+    }
+}

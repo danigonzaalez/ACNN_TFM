@@ -1,0 +1,170 @@
+* MobileNetV4 KD exp: 1
+* Patches Directory: /mnt/netapp2/Store_uni//home/usc/ci/dgf/patches_224
+* Samples proportions: [0.9, 0.1]
+* Train Subset File: None
+* Epochs: 100
+* Batch Size: 64
+* Patch Size: 224
+* Learning Rate: 0.003 | Weight Decay: 0.001
+* Transform Flag (train): True
+* Early Stopping Patience: 20
+* ADA (LR Scheduler): 3
+* Teacher Checkpoint: ./results/prithvi_lr1e-5_wd2e-1_bs64/model_prithvi_exp1.ckpt
+* KD Temperature (T): 4.0 | KD Alpha (CE Weight): 0.3
+* Output Directory: ./results/mobilenetv4_kd_T4_a03/
+* Device: cuda
+* Metadata -> Train imgs: 108 | Val imgs: 12 | Test imgs: 30
+* Train percentiles p1: [205.0, 152.0, 89.0, 62.0] | p99: [732.0, 598.0, 552.0, 672.0]
+* Split patches -> Train: 110484 | Val: 12276 | Test: 30690
+* Teacher loaded and frozen successfully.
+* Training FPN-MobileNetV4 with KD, exp.1
+  Epoch:   1/100 | Train Loss (KD): 1.4446 | Val Loss (CE): 1.0341 | OA: 0.7513 | mIoU: 0.2854
+  Epoch:   2/100 | Train Loss (KD): 0.8560 | Val Loss (CE): 0.9165 | OA: 0.7919 | mIoU: 0.3586
+  Epoch:   3/100 | Train Loss (KD): 0.7230 | Val Loss (CE): 0.6743 | OA: 0.8221 | mIoU: 0.3891
+  Epoch:   4/100 | Train Loss (KD): 0.6439 | Val Loss (CE): 0.6032 | OA: 0.8211 | mIoU: 0.3998
+  Epoch:   5/100 | Train Loss (KD): 0.5888 | Val Loss (CE): 0.6254 | OA: 0.8269 | mIoU: 0.4141
+EarlyStopping counter: 1 out of 20
+  Epoch:   6/100 | Train Loss (KD): 0.5482 | Val Loss (CE): 0.5418 | OA: 0.8464 | mIoU: 0.4152
+  Epoch:   7/100 | Train Loss (KD): 0.5065 | Val Loss (CE): 0.6381 | OA: 0.8245 | mIoU: 0.4094
+EarlyStopping counter: 1 out of 20
+  Epoch:   8/100 | Train Loss (KD): 0.4851 | Val Loss (CE): 0.7346 | OA: 0.8202 | mIoU: 0.4275
+EarlyStopping counter: 2 out of 20
+  Epoch:   9/100 | Train Loss (KD): 0.4637 | Val Loss (CE): 0.4797 | OA: 0.8661 | mIoU: 0.4733
+  Epoch:  10/100 | Train Loss (KD): 0.4459 | Val Loss (CE): 0.7065 | OA: 0.8280 | mIoU: 0.4307
+EarlyStopping counter: 1 out of 20
+  Epoch:  11/100 | Train Loss (KD): 0.4267 | Val Loss (CE): 0.6931 | OA: 0.8190 | mIoU: 0.3992
+EarlyStopping counter: 2 out of 20
+  Epoch:  12/100 | Train Loss (KD): 0.4063 | Val Loss (CE): 0.5636 | OA: 0.8580 | mIoU: 0.4447
+EarlyStopping counter: 3 out of 20
+  Epoch:  13/100 | Train Loss (KD): 0.4023 | Val Loss (CE): 0.4265 | OA: 0.8840 | mIoU: 0.4805
+  Epoch:  14/100 | Train Loss (KD): 0.3818 | Val Loss (CE): 0.5922 | OA: 0.8544 | mIoU: 0.4638
+EarlyStopping counter: 1 out of 20
+  Epoch:  15/100 | Train Loss (KD): 0.3777 | Val Loss (CE): 0.3693 | OA: 0.8937 | mIoU: 0.4997
+  Epoch:  16/100 | Train Loss (KD): 0.3687 | Val Loss (CE): 0.4412 | OA: 0.8741 | mIoU: 0.4781
+EarlyStopping counter: 1 out of 20
+  Epoch:  17/100 | Train Loss (KD): 0.3542 | Val Loss (CE): 0.5294 | OA: 0.8538 | mIoU: 0.4669
+EarlyStopping counter: 2 out of 20
+  Epoch:  18/100 | Train Loss (KD): 0.3502 | Val Loss (CE): 0.5109 | OA: 0.8644 | mIoU: 0.4764
+EarlyStopping counter: 3 out of 20
+  Epoch:  19/100 | Train Loss (KD): 0.3383 | Val Loss (CE): 0.4194 | OA: 0.8848 | mIoU: 0.4933
+EarlyStopping counter: 4 out of 20
+  Epoch:  20/100 | Train Loss (KD): 0.3328 | Val Loss (CE): 0.4793 | OA: 0.8712 | mIoU: 0.4845
+EarlyStopping counter: 5 out of 20
+  Epoch:  21/100 | Train Loss (KD): 0.3260 | Val Loss (CE): 0.3729 | OA: 0.8876 | mIoU: 0.5035
+EarlyStopping counter: 6 out of 20
+  Epoch:  22/100 | Train Loss (KD): 0.3221 | Val Loss (CE): 0.4089 | OA: 0.8881 | mIoU: 0.4954
+EarlyStopping counter: 7 out of 20
+  Epoch:  23/100 | Train Loss (KD): 0.3171 | Val Loss (CE): 0.4190 | OA: 0.8811 | mIoU: 0.4948
+EarlyStopping counter: 8 out of 20
+  Epoch:  24/100 | Train Loss (KD): 0.3079 | Val Loss (CE): 0.4189 | OA: 0.8823 | mIoU: 0.5081
+EarlyStopping counter: 9 out of 20
+  Epoch:  25/100 | Train Loss (KD): 0.3090 | Val Loss (CE): 0.4577 | OA: 0.8762 | mIoU: 0.5093
+EarlyStopping counter: 10 out of 20
+  Epoch:  26/100 | Train Loss (KD): 0.2966 | Val Loss (CE): 0.4689 | OA: 0.8543 | mIoU: 0.4872
+EarlyStopping counter: 11 out of 20
+  Epoch:  27/100 | Train Loss (KD): 0.2949 | Val Loss (CE): 0.3926 | OA: 0.8928 | mIoU: 0.5142
+EarlyStopping counter: 12 out of 20
+  Epoch:  28/100 | Train Loss (KD): 0.2928 | Val Loss (CE): 0.3618 | OA: 0.9056 | mIoU: 0.5137
+  Epoch:  29/100 | Train Loss (KD): 0.2880 | Val Loss (CE): 0.3688 | OA: 0.8979 | mIoU: 0.5173
+EarlyStopping counter: 1 out of 20
+  Epoch:  30/100 | Train Loss (KD): 0.2814 | Val Loss (CE): 0.4410 | OA: 0.8736 | mIoU: 0.4920
+EarlyStopping counter: 2 out of 20
+  Epoch:  31/100 | Train Loss (KD): 0.2729 | Val Loss (CE): 0.3464 | OA: 0.9033 | mIoU: 0.5424
+  Epoch:  32/100 | Train Loss (KD): 0.2801 | Val Loss (CE): 0.3415 | OA: 0.9016 | mIoU: 0.5308
+  Epoch:  33/100 | Train Loss (KD): 0.2692 | Val Loss (CE): 0.3695 | OA: 0.8997 | mIoU: 0.5283
+EarlyStopping counter: 1 out of 20
+  Epoch:  34/100 | Train Loss (KD): 0.2693 | Val Loss (CE): 0.3617 | OA: 0.8939 | mIoU: 0.5354
+EarlyStopping counter: 2 out of 20
+  Epoch:  35/100 | Train Loss (KD): 0.2654 | Val Loss (CE): 0.3982 | OA: 0.8867 | mIoU: 0.5207
+EarlyStopping counter: 3 out of 20
+  Epoch:  36/100 | Train Loss (KD): 0.2579 | Val Loss (CE): 0.4350 | OA: 0.8859 | mIoU: 0.5076
+EarlyStopping counter: 4 out of 20
+  Epoch:  37/100 | Train Loss (KD): 0.2559 | Val Loss (CE): 0.4242 | OA: 0.8897 | mIoU: 0.5198
+EarlyStopping counter: 5 out of 20
+  Epoch:  38/100 | Train Loss (KD): 0.2595 | Val Loss (CE): 0.4004 | OA: 0.8920 | mIoU: 0.5102
+EarlyStopping counter: 6 out of 20
+  Epoch:  39/100 | Train Loss (KD): 0.2498 | Val Loss (CE): 0.4014 | OA: 0.8888 | mIoU: 0.5247
+EarlyStopping counter: 7 out of 20
+  Epoch:  40/100 | Train Loss (KD): 0.2464 | Val Loss (CE): 0.3726 | OA: 0.8984 | mIoU: 0.5269
+EarlyStopping counter: 8 out of 20
+  Epoch:  41/100 | Train Loss (KD): 0.2416 | Val Loss (CE): 0.3705 | OA: 0.9019 | mIoU: 0.5429
+EarlyStopping counter: 9 out of 20
+  Epoch:  42/100 | Train Loss (KD): 0.2410 | Val Loss (CE): 0.3786 | OA: 0.8981 | mIoU: 0.5253
+EarlyStopping counter: 10 out of 20
+  Epoch:  43/100 | Train Loss (KD): 0.2401 | Val Loss (CE): 0.4127 | OA: 0.8899 | mIoU: 0.5142
+EarlyStopping counter: 11 out of 20
+  Epoch:  44/100 | Train Loss (KD): 0.2331 | Val Loss (CE): 0.3926 | OA: 0.8961 | mIoU: 0.5220
+EarlyStopping counter: 12 out of 20
+  Epoch:  45/100 | Train Loss (KD): 0.2317 | Val Loss (CE): 0.3879 | OA: 0.9003 | mIoU: 0.5282
+EarlyStopping counter: 13 out of 20
+  Epoch:  46/100 | Train Loss (KD): 0.2311 | Val Loss (CE): 0.3509 | OA: 0.9063 | mIoU: 0.5436
+EarlyStopping counter: 14 out of 20
+  Epoch:  47/100 | Train Loss (KD): 0.2314 | Val Loss (CE): 0.3305 | OA: 0.9095 | mIoU: 0.5457
+  Epoch:  48/100 | Train Loss (KD): 0.2248 | Val Loss (CE): 0.4259 | OA: 0.8869 | mIoU: 0.5152
+EarlyStopping counter: 1 out of 20
+  Epoch:  49/100 | Train Loss (KD): 0.2197 | Val Loss (CE): 0.3679 | OA: 0.9024 | mIoU: 0.5259
+EarlyStopping counter: 2 out of 20
+  Epoch:  50/100 | Train Loss (KD): 0.2211 | Val Loss (CE): 0.3645 | OA: 0.9040 | mIoU: 0.5356
+EarlyStopping counter: 3 out of 20
+  Epoch:  51/100 | Train Loss (KD): 0.2191 | Val Loss (CE): 0.3478 | OA: 0.9049 | mIoU: 0.5317
+EarlyStopping counter: 4 out of 20
+  Epoch:  52/100 | Train Loss (KD): 0.2151 | Val Loss (CE): 0.4070 | OA: 0.8943 | mIoU: 0.5268
+EarlyStopping counter: 5 out of 20
+  Epoch:  53/100 | Train Loss (KD): 0.2163 | Val Loss (CE): 0.3674 | OA: 0.8974 | mIoU: 0.5288
+EarlyStopping counter: 6 out of 20
+  Epoch:  54/100 | Train Loss (KD): 0.2106 | Val Loss (CE): 0.3279 | OA: 0.9112 | mIoU: 0.5433
+  Epoch:  55/100 | Train Loss (KD): 0.2084 | Val Loss (CE): 0.3751 | OA: 0.8992 | mIoU: 0.5324
+EarlyStopping counter: 1 out of 20
+  Epoch:  56/100 | Train Loss (KD): 0.2085 | Val Loss (CE): 0.3950 | OA: 0.8950 | mIoU: 0.5242
+EarlyStopping counter: 2 out of 20
+  Epoch:  57/100 | Train Loss (KD): 0.2062 | Val Loss (CE): 0.3716 | OA: 0.9000 | mIoU: 0.5371
+EarlyStopping counter: 3 out of 20
+  Epoch:  58/100 | Train Loss (KD): 0.2029 | Val Loss (CE): 0.3559 | OA: 0.9029 | mIoU: 0.5298
+EarlyStopping counter: 4 out of 20
+  Epoch:  59/100 | Train Loss (KD): 0.2014 | Val Loss (CE): 0.3772 | OA: 0.9004 | mIoU: 0.5287
+EarlyStopping counter: 5 out of 20
+  Epoch:  60/100 | Train Loss (KD): 0.2000 | Val Loss (CE): 0.3395 | OA: 0.9068 | mIoU: 0.5526
+EarlyStopping counter: 6 out of 20
+  Epoch:  61/100 | Train Loss (KD): 0.1970 | Val Loss (CE): 0.4053 | OA: 0.8931 | mIoU: 0.5245
+EarlyStopping counter: 7 out of 20
+  Epoch:  62/100 | Train Loss (KD): 0.1974 | Val Loss (CE): 0.3605 | OA: 0.9019 | mIoU: 0.5467
+EarlyStopping counter: 8 out of 20
+  Epoch:  63/100 | Train Loss (KD): 0.1936 | Val Loss (CE): 0.3619 | OA: 0.9035 | mIoU: 0.5485
+EarlyStopping counter: 9 out of 20
+  Epoch:  64/100 | Train Loss (KD): 0.1927 | Val Loss (CE): 0.3727 | OA: 0.8987 | mIoU: 0.5255
+EarlyStopping counter: 10 out of 20
+  Epoch:  65/100 | Train Loss (KD): 0.1908 | Val Loss (CE): 0.3756 | OA: 0.9005 | mIoU: 0.5393
+EarlyStopping counter: 11 out of 20
+  Epoch:  66/100 | Train Loss (KD): 0.1910 | Val Loss (CE): 0.3696 | OA: 0.8989 | mIoU: 0.5397
+EarlyStopping counter: 12 out of 20
+  Epoch:  67/100 | Train Loss (KD): 0.1894 | Val Loss (CE): 0.3509 | OA: 0.9061 | mIoU: 0.5376
+EarlyStopping counter: 13 out of 20
+  Epoch:  68/100 | Train Loss (KD): 0.1882 | Val Loss (CE): 0.3484 | OA: 0.9039 | mIoU: 0.5444
+EarlyStopping counter: 14 out of 20
+  Epoch:  69/100 | Train Loss (KD): 0.1852 | Val Loss (CE): 0.3387 | OA: 0.9115 | mIoU: 0.5484
+EarlyStopping counter: 15 out of 20
+  Epoch:  70/100 | Train Loss (KD): 0.1838 | Val Loss (CE): 0.3633 | OA: 0.9046 | mIoU: 0.5376
+EarlyStopping counter: 16 out of 20
+  Epoch:  71/100 | Train Loss (KD): 0.1831 | Val Loss (CE): 0.3688 | OA: 0.9029 | mIoU: 0.5374
+EarlyStopping counter: 17 out of 20
+  Epoch:  72/100 | Train Loss (KD): 0.1816 | Val Loss (CE): 0.3424 | OA: 0.9072 | mIoU: 0.5484
+EarlyStopping counter: 18 out of 20
+  Epoch:  73/100 | Train Loss (KD): 0.1800 | Val Loss (CE): 0.3400 | OA: 0.9085 | mIoU: 0.5495
+EarlyStopping counter: 19 out of 20
+  Epoch:  74/100 | Train Loss (KD): 0.1801 | Val Loss (CE): 0.3382 | OA: 0.9070 | mIoU: 0.5439
+EarlyStopping counter: 20 out of 20
+  -> Early stopping triggered at epoch 74!
+* Restored best model weights (Val Loss: 0.3279)
+* Testing MobileNetV4 KD, exp.1
+* Results exp.1:
+  Pixel Accuracy (OA): 85.43%
+  Mean Accuracy (AA):  62.13%
+  Mean IoU (mIoU):     52.87%
+  Freq Weighted IoU:   75.56%
+  Train Time (Total):     81435.83 s
+  Train Time (Effective): 59472.16 s (best epoch: 54)
+  Peak GPU Memory:        9575.15 MB
+  Test Inference Time:    21.59 s
+  Test Throughput (FPS):  1421.77 patches/s
+* Model saved to ./results/mobilenetv4_kd_T4_a03/model_mobilenetv4_kd_exp1.ckpt
+* Total time: 81596 s
